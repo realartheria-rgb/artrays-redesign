@@ -1,61 +1,315 @@
 (() => {
   'use strict';
 
-  /* ------------------------------------------------------------------------
-     1. Preloader Curtain (cycles ArtRays keywords like svet-expert.com)
-     ------------------------------------------------------------------------ */
-  const preloader = document.getElementById('preloader');
-  const preloaderWord = document.getElementById('preloaderWord');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  if (hasGsap) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Rounded-Curtain Preloader (exact svet-expert.com Dh / Lh timeline)
+     ------------------------------------------------------------------------ */
+  const preloader = document.getElementById('loadingScreen');
+  const preloaderWord = document.getElementById('loadingWord');
+  const preloaderCurve = document.getElementById('loadingCurve');
 
   if (preloader && preloaderWord) {
-    const alreadySeen = sessionStorage.getItem('artrays_intro_seen') === '1';
-    if (reducedMotion || alreadySeen) {
-      preloader.classList.add('is-hidden');
+    const seen = sessionStorage.getItem('artrays_v2_intro') === '1';
+    if (reducedMotion || seen) {
+      preloader.style.display = 'none';
     } else {
-      const words = [
-        'Освещение',
-        'Архитектура',
-        'Мосты и дороги',
-        'Парки и фасады',
-        'Art Rays'
-      ];
+      const words = ['Освещение', 'Архитектура', 'Мосты', 'Парки', 'Памятники', 'Art Rays'];
       let idx = 0;
-      const closePreloader = () => {
-        preloader.classList.add('is-hidden');
-        sessionStorage.setItem('artrays_intro_seen', '1');
-        setTimeout(() => { preloader.style.display = 'none'; }, 700);
+      const dismiss = () => {
+        sessionStorage.setItem('artrays_v2_intro', '1');
+        if (hasGsap) {
+          const tl = window.gsap.timeline({
+            onComplete: () => { preloader.style.display = 'none'; }
+          });
+          tl.to(preloaderCurve, { height: 0, duration: 0.72, ease: 'power4.inOut' }, 0)
+            .to(preloader, { yPercent: -110, duration: 0.78, ease: 'power4.inOut' }, 0)
+            .fromTo('.once-in', { y: 36, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.85, stagger: 0.08, ease: 'expo.out' }, 0.22);
+        } else {
+          preloader.style.display = 'none';
+        }
       };
-      preloader.addEventListener('click', closePreloader);
+      preloader.addEventListener('click', dismiss);
       const timer = setInterval(() => {
         idx += 1;
         if (idx >= words.length) {
           clearInterval(timer);
-          setTimeout(closePreloader, 180);
+          setTimeout(dismiss, 160);
           return;
         }
-        preloaderWord.style.opacity = '0';
-        setTimeout(() => {
-          preloaderWord.innerHTML = `${words[idx]}<span class="accent-dot">.</span>`;
-          preloaderWord.style.opacity = '1';
-        }, 90);
-      }, 220);
+        preloaderWord.innerHTML = `${words[idx]}<span>.</span>`;
+      }, 170);
     }
   }
 
   /* ------------------------------------------------------------------------
-     2. Sticky Header Scroll State
+     2. Sticky Header + Top Scroll Progress Bar
      ------------------------------------------------------------------------ */
   const header = document.getElementById('siteHeader');
-  const onScroll = () => {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  const progressBar = document.getElementById('scrollProgressBar');
+
+  const updateScrollChrome = () => {
+    const y = window.scrollY || 0;
+    if (header) header.classList.toggle('is-scrolled', y > 28);
+    if (progressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll))})`;
+    }
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('scroll', updateScrollChrome, { passive: true });
+  updateScrollChrome();
 
   /* ------------------------------------------------------------------------
-     3. Top Drawers (Виды освещения, Связаться, Mobile Menu)
+     3. Studio Cursor Follower (GSAP quickTo)
+     ------------------------------------------------------------------------ */
+  const cursorBadge = document.getElementById('cursorBadge');
+  if (cursorBadge && hasGsap && window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) {
+    const moveX = window.gsap.quickTo(cursorBadge, 'left', { duration: 0.28, ease: 'power3.out' });
+    const moveY = window.gsap.quickTo(cursorBadge, 'top', { duration: 0.28, ease: 'power3.out' });
+    window.addEventListener('mousemove', (e) => {
+      moveX(e.clientX);
+      moveY(e.clientY);
+    }, { passive: true });
+
+    document.querySelectorAll('[data-cursor]').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        cursorBadge.textContent = el.getAttribute('data-cursor') || 'Смотреть';
+        window.gsap.to(cursorBadge, { scale: 1, opacity: 1, duration: 0.26, ease: 'power3.out' });
+      });
+      el.addEventListener('mouseleave', () => {
+        window.gsap.to(cursorBadge, { scale: 0, opacity: 0, duration: 0.22, ease: 'power2.in' });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. GSAP ScrollTrigger Choreography (svet-expert.com signature motion!)
+     ------------------------------------------------------------------------ */
+  if (hasGsap && !reducedMotion) {
+    const mm = window.gsap.matchMedia();
+
+    // 4A. Pinned Hero Clip-Path Light-Beam Morph + Flying Directions (desktop >= 1024px)
+    mm.add('(min-width: 1024px)', () => {
+      const heroStage = document.querySelector('.hero-stage');
+      const beamClip = document.getElementById('heroBeamClip');
+      const beamAura = document.getElementById('heroBeamAura');
+      const arrival = document.getElementById('heroArrival');
+      const visualWrap = document.getElementById('heroVisualWrap');
+      const leftItems = window.gsap.utils.toArray('.fly-item--left');
+      const rightItems = window.gsap.utils.toArray('.fly-item--right');
+      const pills = window.gsap.utils.toArray('.fly-pill');
+
+      if (!heroStage || !beamClip) return;
+
+      const heroTl = window.gsap.timeline({
+        scrollTrigger: {
+          trigger: heroStage,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.65
+        }
+      });
+
+      // Phase 1 (0 -> 0.45): H1 fades out, fullscreen hero morphs into diagonal light-beam slash!
+      heroTl
+        .to(arrival, { opacity: 0, y: -64, duration: 0.22, ease: 'none' }, 0)
+        .fromTo(
+          beamClip,
+          { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' },
+          { clipPath: 'polygon(53.5% 17%, 61.5% 17%, 46.5% 83%, 38.5% 83%)', duration: 0.48, ease: 'power2.inOut' },
+          0.02
+        )
+        .to(beamAura, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0.12)
+        // Phase 2 (0.22 -> 0.62): Monumental directions fly in from left & right around the beam!
+        .fromTo(
+          leftItems,
+          { xPercent: -140, opacity: 0 },
+          { xPercent: 0, opacity: 1, stagger: 0.04, duration: 0.36, ease: 'power3.out' },
+          0.2
+        )
+        .fromTo(
+          rightItems,
+          { xPercent: 140, opacity: 0 },
+          { xPercent: 0, opacity: 1, stagger: 0.04, duration: 0.36, ease: 'power3.out' },
+          0.2
+        )
+        .fromTo(
+          pills,
+          { y: 70, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.03, duration: 0.28, ease: 'power2.out' },
+          0.36
+        )
+        // Phase 3 (0.76 -> 1.0): Recede smoothly as Portfolio rises from below
+        .to([visualWrap, '.hero-fly-layer'], { scale: 0.86, opacity: 0.15, duration: 0.24, ease: 'none' }, 0.76);
+    });
+
+    // 4B. Hovering flying directions swaps the image inside the diagonal light-beam window!
+    const heroImg = document.getElementById('heroBeamImg');
+    const defaultHeroSrc = heroImg ? heroImg.getAttribute('src') : '';
+    document.querySelectorAll('.fly-item[data-hero-img]').forEach((item) => {
+      item.addEventListener('mouseenter', () => {
+        if (!heroImg) return;
+        const src = item.getAttribute('data-hero-img');
+        if (src && heroImg.getAttribute('src') !== src) {
+          heroImg.setAttribute('src', src);
+        }
+      });
+      item.addEventListener('mouseleave', () => {
+        if (heroImg && defaultHeroSrc) {
+          heroImg.setAttribute('src', defaultHeroSrc);
+        }
+      });
+    });
+
+    // 4C. Animated drawing hairlines (width/scaleX 0 -> 1 on viewport enter)
+    window.gsap.utils.toArray('.project-band__top-line, .dir-row__border').forEach((line) => {
+      window.gsap.fromTo(
+        line,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: line, start: 'top 92%', once: true }
+        }
+      );
+    });
+
+    // 4D. Editorial plates gentle parallax scrub
+    window.gsap.utils.toArray('.plate--offset').forEach((plate) => {
+      window.gsap.fromTo(
+        plate,
+        { y: 40 },
+        {
+          y: -24,
+          ease: 'none',
+          scrollTrigger: { trigger: plate, start: 'top bottom', end: 'bottom top', scrub: 0.8 }
+        }
+      );
+    });
+
+    // 4E. Opposite-direction kinetic marquee scrubbed by scroll (exact svet-expert.com bf()!)
+    const trackLeft = document.getElementById('kineticLeft');
+    const trackRight = document.getElementById('kineticRight');
+    const kineticSec = document.getElementById('kineticSection');
+    if (kineticSec && trackLeft && trackRight) {
+      window.gsap.fromTo(
+        trackLeft,
+        { xPercent: 0 },
+        {
+          xPercent: -22,
+          ease: 'none',
+          scrollTrigger: { trigger: kineticSec, start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+        }
+      );
+      window.gsap.fromTo(
+        trackRight,
+        { xPercent: -24 },
+        {
+          xPercent: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: kineticSec, start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+        }
+      );
+    }
+
+    // 4F. Manifesto progressive light-up on scroll ("Эпоха освещения")
+    window.gsap.utils.toArray('.manifesto-line').forEach((line) => {
+      window.ScrollTrigger.create({
+        trigger: line,
+        start: 'top 82%',
+        onEnter: () => line.classList.add('is-lit'),
+        onEnterBack: () => line.classList.add('is-lit')
+      });
+    });
+
+    // 4G. Skyline & Production image subtle scrub parallax
+    const skylineImg = document.querySelector('.skyline-parallax img');
+    if (skylineImg) {
+      window.gsap.fromTo(
+        skylineImg,
+        { scale: 1.08, yPercent: -4 },
+        {
+          scale: 1,
+          yPercent: 4,
+          ease: 'none',
+          scrollTrigger: { trigger: '.skyline-parallax', start: 'top bottom', end: 'bottom top', scrub: true }
+        }
+      );
+    }
+
+    // 4H. Count-up KPI numbers in Production block
+    document.querySelectorAll('[data-count-to]').forEach((el) => {
+      const target = parseInt(el.getAttribute('data-count-to'), 10);
+      const prefix = el.getAttribute('data-prefix') || '';
+      const suffix = el.getAttribute('data-suffix') || '';
+      const obj = { val: 0 };
+      window.ScrollTrigger.create({
+        trigger: el,
+        start: 'top 88%',
+        once: true,
+        onEnter: () => {
+          window.gsap.to(obj, {
+            val: target,
+            duration: 1.4,
+            ease: 'power3.out',
+            onUpdate: () => {
+              el.textContent = `${prefix}${Math.round(obj.val)}${suffix}`;
+            }
+          });
+        }
+      });
+    });
+  } else {
+    // Fallback if reduced-motion: light all manifesto lines immediately
+    document.querySelectorAll('.manifesto-line').forEach((l) => l.classList.add('is-lit'));
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Cursor-Follow Floating Image Directory (exact svet-expert.com vf()!)
+     ------------------------------------------------------------------------ */
+  const floatPreview = document.getElementById('dirFloatPreview');
+  const floatPreviewImg = document.getElementById('dirFloatPreviewImg');
+  const dirRows = document.querySelectorAll('.dir-row');
+
+  if (floatPreview && floatPreviewImg && dirRows.length && window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) {
+    const movePreviewX = hasGsap ? window.gsap.quickTo(floatPreview, 'left', { duration: 0.32, ease: 'power3.out' }) : null;
+    const movePreviewY = hasGsap ? window.gsap.quickTo(floatPreview, 'top', { duration: 0.32, ease: 'power3.out' }) : null;
+
+    dirRows.forEach((row) => {
+      row.addEventListener('mouseenter', (e) => {
+        const src = row.getAttribute('data-preview');
+        if (src) floatPreviewImg.setAttribute('src', src);
+        floatPreview.classList.add('is-visible');
+        if (movePreviewX && movePreviewY) {
+          movePreviewX(e.clientX + 210);
+          movePreviewY(e.clientY);
+        }
+      });
+      row.addEventListener('mousemove', (e) => {
+        const x = Math.min(window.innerWidth - 200, e.clientX + 210);
+        const y = Math.min(window.innerHeight - 150, Math.max(150, e.clientY));
+        if (movePreviewX && movePreviewY) {
+          movePreviewX(x);
+          movePreviewY(y);
+        } else {
+          floatPreview.style.left = `${x}px`;
+          floatPreview.style.top = `${y}px`;
+        }
+      });
+      row.addEventListener('mouseleave', () => {
+        floatPreview.classList.remove('is-visible');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Top Drawers (Виды освещения, Связаться, Mobile Menu)
      ------------------------------------------------------------------------ */
   const backdrop = document.getElementById('drawerBackdrop');
   const drawers = {
@@ -67,17 +321,15 @@
 
   function closeAllDrawers() {
     Object.values(drawers).forEach((el) => el && el.classList.remove('is-open'));
-    document.querySelectorAll('[data-drawer-toggle]').forEach((btn) => {
-      btn.setAttribute('aria-expanded', 'false');
-    });
+    document.querySelectorAll('[data-drawer-toggle]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
     if (backdrop) backdrop.classList.remove('is-open');
     if (header) header.classList.remove('drawer-open');
     document.body.classList.remove('no-scroll');
     activeDrawer = null;
   }
 
-  function openDrawer(name, prefillTopic) {
-    if (activeDrawer === name && !prefillTopic) {
+  function openDrawer(name, prefill) {
+    if (activeDrawer === name && !prefill) {
       closeAllDrawers();
       return;
     }
@@ -88,141 +340,82 @@
     if (backdrop) backdrop.classList.add('is-open');
     if (header) header.classList.add('drawer-open');
     document.body.classList.add('no-scroll');
-    document.querySelectorAll(`[data-drawer-toggle="${name}"]`).forEach((btn) => {
-      btn.setAttribute('aria-expanded', 'true');
-    });
+    document.querySelectorAll(`[data-drawer-toggle="${name}"]`).forEach((b) => b.setAttribute('aria-expanded', 'true'));
     activeDrawer = name;
 
-    if (name === 'connect' && prefillTopic) {
-      const commentField = target.querySelector('textarea[name="comment"]');
-      if (commentField && !commentField.value.trim()) {
-        commentField.value = `Интересует направление: ${prefillTopic}`;
-      }
+    if (name === 'connect' && prefill) {
+      const comment = target.querySelector('textarea[name="comment"]');
+      if (comment) comment.value = `Интересует направление: ${prefill}`;
     }
   }
 
-  document.querySelectorAll('[data-drawer-toggle]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
+  document.querySelectorAll('[data-drawer-toggle]').forEach((el) => {
+    el.addEventListener('click', (e) => {
       e.preventDefault();
-      openDrawer(btn.getAttribute('data-drawer-toggle'), btn.getAttribute('data-prefill'));
+      openDrawer(el.getAttribute('data-drawer-toggle'), el.getAttribute('data-prefill'));
     });
   });
 
-  if (backdrop) {
-    backdrop.addEventListener('click', closeAllDrawers);
-  }
+  if (backdrop) backdrop.addEventListener('click', closeAllDrawers);
+  document.querySelectorAll('[data-close-drawer]').forEach((el) => el.addEventListener('click', closeAllDrawers));
 
-  document.querySelectorAll('[data-close-drawer]').forEach((el) => {
-    el.addEventListener('click', closeAllDrawers);
-  });
-
-  // Hover image preview inside Services top drawer
-  const previewImg = document.getElementById('drawerPreviewImg');
-  const previewCaption = document.getElementById('drawerPreviewCaption');
+  // Drawer Services live image preview
+  const dPreviewImg = document.getElementById('drawerPreviewImg');
+  const dPreviewCap = document.getElementById('drawerPreviewCaption');
   document.querySelectorAll('.drawer-service-link').forEach((link) => {
-    const updatePreview = () => {
+    const sync = () => {
       document.querySelectorAll('.drawer-service-link').forEach((l) => l.classList.remove('is-active'));
       link.classList.add('is-active');
-      if (previewImg && link.dataset.img) previewImg.src = link.dataset.img;
-      if (previewCaption && link.dataset.desc) previewCaption.textContent = link.dataset.desc;
+      if (dPreviewImg && link.dataset.img) dPreviewImg.src = link.dataset.img;
+      if (dPreviewCap && link.dataset.desc) dPreviewCap.textContent = link.dataset.desc;
     };
-    link.addEventListener('mouseenter', updatePreview);
-    link.addEventListener('focus', updatePreview);
-    link.addEventListener('click', () => {
-      closeAllDrawers();
-    });
+    link.addEventListener('mouseenter', sync);
+    link.addEventListener('focus', sync);
+    link.addEventListener('click', closeAllDrawers);
   });
 
   /* ------------------------------------------------------------------------
-     4. Stages of Work (Interactive 5-stage switcher)
+     7. Interactive Stages + Accordion (svet-expert.com .stages + .drop-down)
      ------------------------------------------------------------------------ */
-  const stageTabs = Array.from(document.querySelectorAll('.stage-tab'));
-  const stagePanels = Array.from(document.querySelectorAll('.stage-panel'));
+  const stageBtns = Array.from(document.querySelectorAll('.stages-pag__btn'));
+  const stageSlides = Array.from(document.querySelectorAll('.stage-slide'));
+  const stagePhotos = Array.from(document.querySelectorAll('.stages-photo-frame img'));
 
-  function activateStage(index) {
-    const safeIdx = ((index % stageTabs.length) + stageTabs.length) % stageTabs.length;
-    stageTabs.forEach((tab, i) => {
-      const active = i === safeIdx;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', String(active));
+  function setStage(idx) {
+    stageBtns.forEach((b, i) => {
+      const active = i === idx;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
     });
-    stagePanels.forEach((panel, i) => {
-      panel.classList.toggle('is-active', i === safeIdx);
-    });
+    stageSlides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    stagePhotos.forEach((p, i) => p.classList.toggle('is-active', i === idx));
   }
 
-  stageTabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => activateStage(i));
-  });
+  stageBtns.forEach((btn, i) => btn.addEventListener('click', () => setStage(i)));
 
-  document.querySelectorAll('[data-stage-step]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const current = stageTabs.findIndex((t) => t.classList.contains('is-active'));
-      const delta = parseInt(btn.getAttribute('data-stage-step'), 10) || 1;
-      activateStage(current + delta);
+  document.querySelectorAll('.acc-item__trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.acc-item');
+      const group = item?.closest('.accordion');
+      if (!item || !group) return;
+      const wasOpen = item.classList.contains('is-open');
+      group.querySelectorAll('.acc-item').forEach((el) => {
+        el.classList.remove('is-open');
+        el.querySelector('.acc-item__trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
     });
   });
 
   /* ------------------------------------------------------------------------
-     5. Portfolio Filters & Case Detail Modal
+     8. Case Detail & Legal Modals
      ------------------------------------------------------------------------ */
-  const filterButtons = Array.from(document.querySelectorAll('[data-case-filter]'));
-  const caseCards = Array.from(document.querySelectorAll('.case-card'));
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.getAttribute('data-case-filter');
-      filterButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      caseCards.forEach((card) => {
-        const match = cat === 'all' || card.getAttribute('data-category') === cat;
-        card.classList.toggle('is-hidden', !match);
-      });
-    });
-  });
-
   const caseModal = document.getElementById('modalCase');
   const caseModalTitle = document.getElementById('modalCaseTitle');
   const caseModalBody = document.getElementById('modalCaseBody');
-
-  document.querySelectorAll('[data-open-case]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest('.case-card');
-      if (!card || !caseModal || !caseModalTitle || !caseModalBody) return;
-      const title = card.getAttribute('data-case-title') || '';
-      const img = card.getAttribute('data-case-img') || '';
-      const scope = card.getAttribute('data-case-scope') || '';
-      const points = (card.getAttribute('data-case-points') || '').split('|').filter(Boolean);
-
-      caseModalTitle.textContent = title;
-      caseModalBody.innerHTML =
-        `<img src="${img}" alt="${title}" class="case-modal__img" />` +
-        `<p>${scope}</p>` +
-        `<h4>Состав работ и инженерные решения</h4>` +
-        `<ul class="case-modal__list">${points.map((p) => `<li>${p}</li>`).join('')}</ul>` +
-        `<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">` +
-        `<button type="button" class="btn btn--primary" id="caseModalOrderBtn">Запросить расчёт по аналогу</button>` +
-        `</div>`;
-
-      const orderBtn = document.getElementById('caseModalOrderBtn');
-      if (orderBtn) {
-        orderBtn.addEventListener('click', () => {
-          closeModals();
-          openDrawer('connect', title);
-        });
-      }
-
-      caseModal.classList.add('is-open');
-      document.body.classList.add('no-scroll');
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     6. Legal & Case Modals
-     ------------------------------------------------------------------------ */
   const modals = {
     privacy: document.getElementById('modalPrivacy'),
     terms: document.getElementById('modalTerms'),
@@ -234,6 +427,32 @@
     if (!activeDrawer) document.body.classList.remove('no-scroll');
   }
 
+  document.querySelectorAll('.plate[data-case-title]').forEach((plate) => {
+    plate.addEventListener('click', () => {
+      if (!caseModal || !caseModalTitle || !caseModalBody) return;
+      const title = plate.getAttribute('data-case-title') || '';
+      const img = plate.getAttribute('data-case-img') || '';
+      const scope = plate.getAttribute('data-case-scope') || '';
+      const points = (plate.getAttribute('data-case-points') || '').split('|').filter(Boolean);
+
+      caseModalTitle.textContent = title;
+      caseModalBody.innerHTML =
+        `<img src="${img}" alt="${title}" />` +
+        `<p>${scope}</p>` +
+        `<h4>Состав работ и инженерные решения</h4>` +
+        `<ul>${points.map((p) => `<li>${p}</li>`).join('')}</ul>` +
+        `<button type="button" class="wipe-btn wipe-btn--lg" id="caseOrderBtn">Обсудить аналогичный объект →</button>`;
+
+      document.getElementById('caseOrderBtn')?.addEventListener('click', () => {
+        closeModals();
+        openDrawer('connect', title);
+      });
+
+      caseModal.classList.add('is-open');
+      document.body.classList.add('no-scroll');
+    });
+  });
+
   document.querySelectorAll('[data-open-modal]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -244,33 +463,17 @@
     });
   });
 
-  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-    btn.addEventListener('click', closeModals);
-  });
-
-  Object.values(modals).forEach((m) => {
-    if (!m) return;
-    m.addEventListener('click', (e) => {
-      if (e.target === m) closeModals();
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeModals();
-      closeAllDrawers();
-    }
-  });
+  document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeModals));
+  Object.values(modals).forEach((m) => m && m.addEventListener('click', (e) => { if (e.target === m) closeModals(); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModals(); closeAllDrawers(); } });
 
   /* ------------------------------------------------------------------------
-     7. Real Form Delivery (FormSubmit AJAX -> info@artrays.ru + mailto fallback)
+     9. Real Form Delivery (FormSubmit AJAX -> info@artrays.ru + mailto fallback)
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.file-drop input[type="file"]').forEach((input) => {
     input.addEventListener('change', () => {
-      const label = input.closest('.file-drop')?.querySelector('.file-drop__name');
-      if (label) {
-        label.textContent = input.files?.[0]?.name || 'Прикрепить файл (ТЗ, проект, чертежи)';
-      }
+      const lbl = input.closest('.file-drop')?.querySelector('.file-drop__name');
+      if (lbl) lbl.textContent = input.files?.[0]?.name || 'Прикрепить файл (ТЗ, проект, чертежи)';
     });
   });
 
@@ -279,27 +482,21 @@
       e.preventDefault();
       const status = form.querySelector('.form__status');
       const submitBtn = form.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn ? submitBtn.textContent : 'Отправить';
+      const origText = submitBtn ? submitBtn.textContent : 'Отправить';
 
-      const formData = new FormData(form);
-      const name = (formData.get('name') || '').toString().trim();
-      const phone = (formData.get('phone') || '').toString().trim();
-      const email = (formData.get('email') || '').toString().trim();
-      const topic = (formData.get('topic') || 'Заказать проект').toString().trim();
-      const comment = (formData.get('comment') || '').toString().trim();
+      const fd = new FormData(form);
+      const name = (fd.get('name') || '').toString().trim();
+      const phone = (fd.get('phone') || '').toString().trim();
+      const email = (fd.get('email') || '').toString().trim();
+      const topic = (fd.get('topic') || 'Заказать проект').toString().trim();
+      const comment = (fd.get('comment') || '').toString().trim();
       const fileInput = form.querySelector('input[type="file"]');
-      const fileName = fileInput?.files?.[0]?.name || '';
 
       const mailtoHref =
         `mailto:info@artrays.ru?subject=${encodeURIComponent('ArtRays — ' + topic)}` +
-        `&body=${encodeURIComponent(
-          `Имя: ${name}\nТелефон: ${phone}\nEmail: ${email || '—'}\nТема: ${topic}\nФайл: ${fileName || '—'}\n\nКомментарий:\n${comment}`
-        )}`;
+        `&body=${encodeURIComponent(`Имя: ${name}\nТелефон: ${phone}\nEmail: ${email || '—'}\nТема: ${topic}\n\n${comment}`)}`;
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Отправляем…';
-      }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Отправляем…'; }
 
       const payload = new FormData();
       payload.append('Имя', name);
@@ -310,75 +507,32 @@
       payload.append('_subject', `ArtRays: ${topic} (${name || phone})`);
       payload.append('_template', 'table');
       payload.append('_captcha', 'false');
-      if (fileInput?.files?.[0]) {
-        payload.append('attachment', fileInput.files[0]);
-      }
+      if (fileInput?.files?.[0]) payload.append('attachment', fileInput.files[0]);
 
-      let delivered = false;
+      let ok = false;
       try {
-        const resp = await fetch('https://formsubmit.co/ajax/info@artrays.ru', {
+        const res = await fetch('https://formsubmit.co/ajax/info@artrays.ru', {
           method: 'POST',
           headers: { Accept: 'application/json' },
           body: payload
         });
-        if (resp.ok) {
-          delivered = true;
-        }
+        ok = res.ok;
       } catch (_err) {
-        delivered = false;
+        ok = false;
       }
 
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
-      }
-
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origText; }
       if (status) {
-        if (delivered) {
-          status.innerHTML =
-            `Спасибо, <strong>${name || 'коллега'}</strong>! Заявка по теме «${topic}» отправлена на <strong>info@artrays.ru</strong>. ` +
-            `Мы свяжемся с вами по номеру ${phone}.`;
-        } else {
-          status.innerHTML =
-            `Не удалось отправить автоматически (проверьте сеть). Вы можете сразу открыть готовое письмо: ` +
-            `<a href="${mailtoHref}" style="color:#ff763b;text-decoration:underline;">отправить на info@artrays.ru</a> ` +
-            `или позвонить <a href="tel:+74955325352" style="color:#ff763b;text-decoration:underline;">+7 495 532 53 52</a>.`;
-        }
+        status.innerHTML = ok
+          ? `Спасибо, <strong>${name || 'коллега'}</strong>! Заявка по теме «${topic}» отправлена на <strong>info@artrays.ru</strong>. Свяжемся с вами по номеру ${phone}.`
+          : `Не удалось отправить автоматически. Откройте готовое письмо: <a href="${mailtoHref}" style="color:#ff763b;text-decoration:underline;">info@artrays.ru</a> или позвоните <a href="tel:+74955325352" style="color:#ff763b;text-decoration:underline;">+7 495 532 53 52</a>.`;
         status.classList.add('is-visible');
       }
-
-      if (delivered) {
+      if (ok) {
         form.reset();
-        const fileLabel = form.querySelector('.file-drop__name');
-        if (fileLabel) fileLabel.textContent = 'Прикрепить файл (ТЗ, проект, чертежи)';
+        const lbl = form.querySelector('.file-drop__name');
+        if (lbl) lbl.textContent = 'Прикрепить файл (ТЗ, проект, чертежи)';
       }
     });
   });
-
-  /* ------------------------------------------------------------------------
-     7. Safe Scroll Reveal (Observer with immediate viewport check)
-     ------------------------------------------------------------------------ */
-  if (!reducedMotion && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('js-reveal');
-    const items = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
-    );
-    items.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.96) {
-        el.classList.add('is-visible');
-      } else {
-        observer.observe(el);
-      }
-    });
-  }
 })();
