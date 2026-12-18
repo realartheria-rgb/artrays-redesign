@@ -8,43 +8,138 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Rounded-Curtain Preloader (exact svet-expert.com Dh / Lh timeline)
+     1. Deliberate Cinematic Rounded-Curtain Preloader (~3.4s, svet-expert.com)
      ------------------------------------------------------------------------ */
   const preloader = document.getElementById('loadingScreen');
   const preloaderWord = document.getElementById('loadingWord');
   const preloaderCurve = document.getElementById('loadingCurve');
+  const preloaderFill = document.getElementById('loadingFill');
+  const preloaderPct = document.getElementById('loadingPct');
 
   if (preloader && preloaderWord) {
-    const seen = sessionStorage.getItem('artrays_v2_intro') === '1';
-    if (reducedMotion || seen) {
+    const words = [
+      'Освещение',
+      'Архитектура',
+      'Мосты и дороги',
+      'Парки и фасады',
+      'Памятники и ОКН',
+      'Art Rays'
+    ];
+    if (reducedMotion) {
       preloader.style.display = 'none';
     } else {
-      const words = ['Освещение', 'Архитектура', 'Мосты', 'Парки', 'Памятники', 'Art Rays'];
+      let dismissed = false;
       let idx = 0;
+      const stepMs = 460;
+      const totalSteps = words.length;
+
+      const updateProgress = (step) => {
+        const pct = Math.min(100, Math.round((step / totalSteps) * 100));
+        if (preloaderFill) preloaderFill.style.width = `${pct}%`;
+        if (preloaderPct) preloaderPct.textContent = `${String(pct).padStart(2, '0')}%`;
+      };
+      updateProgress(1);
+
       const dismiss = () => {
-        sessionStorage.setItem('artrays_v2_intro', '1');
+        if (dismissed) return;
+        dismissed = true;
+        clearInterval(timer);
+        updateProgress(totalSteps);
         if (hasGsap) {
           const tl = window.gsap.timeline({
             onComplete: () => { preloader.style.display = 'none'; }
           });
-          tl.to(preloaderCurve, { height: 0, duration: 0.72, ease: 'power4.inOut' }, 0)
-            .to(preloader, { yPercent: -110, duration: 0.78, ease: 'power4.inOut' }, 0)
-            .fromTo('.once-in', { y: 36, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.85, stagger: 0.08, ease: 'expo.out' }, 0.22);
+          tl.to(preloaderCurve, { height: 0, duration: 0.95, ease: 'power4.inOut' }, 0)
+            .to(preloader, { yPercent: -115, duration: 1.0, ease: 'power4.inOut' }, 0)
+            .fromTo('.once-in', { y: 44, opacity: 0.15 }, { y: 0, opacity: 1, duration: 0.95, stagger: 0.1, ease: 'expo.out' }, 0.3);
         } else {
           preloader.style.display = 'none';
         }
       };
+
       preloader.addEventListener('click', dismiss);
+
       const timer = setInterval(() => {
         idx += 1;
-        if (idx >= words.length) {
+        if (idx >= totalSteps) {
           clearInterval(timer);
-          setTimeout(dismiss, 160);
+          setTimeout(dismiss, 520);
           return;
         }
-        preloaderWord.innerHTML = `${words[idx]}<span>.</span>`;
-      }, 170);
+        preloaderWord.classList.add('is-fading');
+        setTimeout(() => {
+          preloaderWord.innerHTML = `${words[idx]}<span>.</span>`;
+          preloaderWord.classList.remove('is-fading');
+          updateProgress(idx + 1);
+        }, 160);
+      }, stepMs);
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     1B. Smooth Multi-Page Transition Curtain (Level 1 <-> Level 2 <-> Level 3)
+     ------------------------------------------------------------------------ */
+  const pageCurtain = document.getElementById('pageCurtain');
+  window.addEventListener('pageshow', () => {
+    if (pageCurtain) pageCurtain.classList.remove('is-active');
+  });
+  if (pageCurtain && !reducedMotion) {
+    document.querySelectorAll('a[href]').forEach((a) => {
+      const href = a.getAttribute('href') || '';
+      if (
+        !href ||
+        href.startsWith('#') ||
+        href.startsWith('mailto:') ||
+        href.startsWith('tel:') ||
+        href.startsWith('http') ||
+        a.target === '_blank'
+      ) {
+        return;
+      }
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        pageCurtain.classList.add('is-active');
+        setTimeout(() => {
+          window.location.href = href;
+        }, 320);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     1C. Level-2 Catalog Filters + Copy Requisites Helper
+     ------------------------------------------------------------------------ */
+  const filterPills = Array.from(document.querySelectorAll('[data-filter-cat]'));
+  const catalogCards = Array.from(document.querySelectorAll('.catalog-card[data-cat]'));
+  filterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const cat = pill.getAttribute('data-filter-cat');
+      filterPills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-pressed', String(active));
+      });
+      catalogCards.forEach((card) => {
+        const match = cat === 'all' || card.getAttribute('data-cat') === cat;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  const copyReqBtn = document.getElementById('copyRequisitesBtn');
+  if (copyReqBtn) {
+    copyReqBtn.addEventListener('click', async () => {
+      const text = 'ООО «АПБ «Арт Рэйс»\nИНН 9718229925\nОГРН 1237700471227\n107076, Россия, г. Москва, ул. Краснобогатырская, д. 44, с. 1\nТел.: +7 495 532 53 52\nEmail: info@artrays.ru';
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = copyReqBtn.textContent;
+        copyReqBtn.textContent = 'Реквизиты скопированы ✓';
+        setTimeout(() => { copyReqBtn.textContent = orig; }, 2200);
+      } catch (_err) {
+        /* ignore */
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------

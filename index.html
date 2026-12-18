@@ -4,10 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>АртРэйс — архитектурно-художественное освещение под ключ</title>
-  <meta name="description" content="АртРэйс — проектное бюро архитектурно-художественного освещения с собственным производством оборудования в Москве. Проектируем, согласовываем, производим и монтируем свет для мостов, фасадов, парков и ОКН." />
-  <meta name="keywords" content="архитектурно-художественная подсветка, светодиодное оборудование, производство светильников, архитектурное освещение, российский производитель, АртРэйс" />
-  <meta property="og:title" content="АртРэйс — архитектурно-художественное освещение" />
-  <meta property="og:description" content="Шедевры эпохи освещения. Собственное производство оборудования в Москве и полный цикл работ." />
+  <meta name="description" content="АртРэйс — проектное бюро архитектурно-художественного освещения с собственным производством оборудования в Москве." />
+  <meta property="og:title" content="АртРэйс — архитектурно-художественное освещение под ключ" />
+  <meta property="og:description" content="АртРэйс — проектное бюро архитектурно-художественного освещения с собственным производством оборудования в Москве." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,18 +21,29 @@
     <div class="scroll-progress__bar" id="scrollProgressBar"></div>
   </div>
 
+  <!-- Smooth Multi-Page Transition Curtain -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"></div>
+
   <!-- Studio Cursor Follower -->
   <div class="cursor-badge" id="cursorBadge" aria-hidden="true">Смотреть</div>
 
-  <!-- Floating Image Preview for Interactive Lighting Directory (svet-expert.com vf()!) -->
+  <!-- Floating Image Preview for Interactive Lighting Directory -->
   <div class="dir-float-preview" id="dirFloatPreview" aria-hidden="true">
     <img id="dirFloatPreviewImg" src="assets/cat-1.png" alt="" />
   </div>
 
-  <!-- Rounded-Curtain Preloader (svet-expert.com Dh/Lh!) -->
-  <div class="loading-screen" id="loadingScreen" aria-hidden="true">
+  <!-- Deliberate Cinematic Rounded-Curtain Preloader (~3.4s) -->
+  <div class="loading-screen" id="loadingScreen" aria-hidden="true" title="Нажмите, чтобы пропустить">
+    <div class="loading-screen__aura"></div>
     <div class="loading-words">
       <div class="loading-word" id="loadingWord">Освещение<span>.</span></div>
+    </div>
+    <div class="loading-meta">
+      <div class="loading-progress"><div class="loading-progress__fill" id="loadingFill"></div></div>
+      <div class="loading-meta__row">
+        <span>ART RAYS · МОСКВА</span>
+        <span id="loadingPct">00%</span>
+      </div>
     </div>
     <div class="loading-screen__curve" id="loadingCurve"></div>
   </div>
@@ -42,7 +52,7 @@
   <header class="header" id="siteHeader">
     <div class="container header__inner">
       <div class="header__left">
-        <a href="#begin" class="brand-logo" aria-label="АртРэйс — на главную">
+        <a href="index.html" class="brand-logo" aria-label="АртРэйс — на главную">
           <img src="assets/logo-artrays.svg" alt="ART RAYS" width="132" height="30" />
         </a>
         <nav class="nav" aria-label="Основная навигация">
@@ -52,11 +62,10 @@
               <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
-          <a href="#portfolio" class="nav__link">Портфолио</a>
-          <a href="#stages" class="nav__link">Этапы работ</a>
-          <a href="#about" class="nav__link">О нас</a>
-          <a href="#directions" class="nav__link">Направления</a>
-          <a href="#contacts" class="nav__link">Контакты</a>
+          <a href="portfolio.html" class="nav__link">Портфолио</a>
+          <a href="stages.html" class="nav__link">Этапы работ</a>
+          <a href="about.html" class="nav__link">О нас</a>
+          <a href="contacts.html" class="nav__link">Контакты</a>
         </nav>
       </div>
 
@@ -75,47 +84,52 @@
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-  <!-- Top Full-Width Drawer: Виды освещения -->
+  <!-- Top Full-Width Drawer: Виды освещения (Level 2 & direct links to Level 3) -->
   <aside class="top-drawer" id="drawerServices" aria-label="Виды наружного освещения">
     <div class="container top-drawer__inner">
       <div class="drawer-services-grid">
-        <ul class="drawer-services-list">
+        <div>
+          <ul class="drawer-services-list">
           <li>
-            <a href="#band-bridges" class="drawer-service-link is-active" data-img="assets/cat-1.png" data-desc="Архитектурная подсветка мостов, путепроводов и автодорог">
+            <a href="projects/mosty-i-avtodorogi.html" class="drawer-service-link is-active" data-img="assets/cat-1.png" data-desc="Архитектурно-художественное и наружное освещение мостовых пролётов, опор, вант и дорожных развязок с поставкой и СМР под ключ.">
               <span class="num">01</span> Мосты и автодороги
             </a>
           </li>
           <li>
-            <a href="#band-heritage" class="drawer-service-link" data-img="assets/cat-2.png" data-desc="Ландшафтное и прогулочное освещение парков и набережных">
-              <span class="num">02</span> Парки и набережные
+            <a href="projects/tonneli-asuo.html" class="drawer-service-link" data-img="assets/stage-d.png" data-desc="Системы зонального и адаптивного управления освещением транспортных тоннелей с учётом ГОСТ Р 58310 и собственным выпуском линейных LED-светильников.">
+              <span class="num">02</span> Тоннели и АСУО
             </a>
           </li>
           <li>
-            <a href="#band-heritage" class="drawer-service-link" data-img="assets/cat-3.png" data-desc="Памятники и объекты культурного наследия — согласование в ДКН">
+            <a href="projects/pamyatniki-okn.html" class="drawer-service-link" data-img="assets/cat-3.png" data-desc="Деликатное архитектурно-художественное освещение исторических ансамблей и памятников с прохождением согласований в Департаменте культурного наследия.">
               <span class="num">03</span> Памятники и ОКН
             </a>
           </li>
           <li>
-            <a href="#band-facades" class="drawer-service-link" data-img="assets/cat-4.png" data-desc="Архитектурный свет арен, стадионов и спортивных комплексов">
-              <span class="num">04</span> Спортивные объекты
+            <a href="projects/parki-i-naberezhnye.html" class="drawer-service-link" data-img="assets/cat-2.png" data-desc="Ландшафтное и прогулочное освещение парков, скверов, зелёных массивов и городских набережных — функционально, комфортно и безопасно.">
+              <span class="num">04</span> Парки и набережные
             </a>
           </li>
           <li>
-            <a href="#band-facades" class="drawer-service-link" data-img="assets/cat-5.png" data-desc="Вечерний облик торговых и бизнес-центров">
-              <span class="num">05</span> Торговые и бизнес-центры
+            <a href="projects/fasady-zhk-bc.html" class="drawer-service-link" data-img="assets/cat-6.png" data-desc="Формирование узнаваемого вечернего облика жилых комплексов, дворов, торговых и бизнес-центров — эстетика, комфорт жителей и рост коммерческой ценности.">
+              <span class="num">05</span> ЖК, дворы и БЦ
             </a>
           </li>
           <li>
-            <a href="#band-facades" class="drawer-service-link" data-img="assets/cat-6.png" data-desc="Комфортная и безбликовая среда жилых комплексов и дворов">
-              <span class="num">06</span> Жилые комплексы и дворы
+            <a href="projects/sportivnye-obekty.html" class="drawer-service-link" data-img="assets/cat-4.png" data-desc="Монументальная архитектурная подсветка фасадов стадионов, спортивных арен и прилегающих территорий со сценарным управлением.">
+              <span class="num">06</span> Спортивные объекты
             </a>
           </li>
-        </ul>
+          </ul>
+          <div style="margin-top:26px;">
+            <a href="directions.html" class="editorial-link">Все виды наружного освещения <span>→</span></a>
+          </div>
+        </div>
 
         <div class="drawer-preview">
           <img id="drawerPreviewImg" src="assets/cat-1.png" alt="Превью направления освещения" />
           <div class="drawer-preview__caption" id="drawerPreviewCaption">
-            Архитектурная подсветка мостов, путепроводов и автодорог
+            Архитектурно-художественное и наружное освещение мостовых пролётов, опор, вант и дорожных развязок с поставкой и СМР под ключ.
           </div>
         </div>
       </div>
@@ -191,27 +205,24 @@
   <!-- Mobile Drawer -->
   <nav class="mobile-drawer" id="drawerMobile" aria-label="Мобильное меню">
     <div class="mobile-drawer__nav">
-      <a href="#begin" class="mobile-drawer__link" data-close-drawer>Начало</a>
-      <a href="#portfolio" class="mobile-drawer__link" data-close-drawer>Портфолио</a>
-      <a href="#stages" class="mobile-drawer__link" data-close-drawer>Этапы работ</a>
-      <a href="#about" class="mobile-drawer__link" data-close-drawer>О нас</a>
-      <a href="#directions" class="mobile-drawer__link" data-close-drawer>Направления</a>
-      <a href="#contacts" class="mobile-drawer__link" data-close-drawer>Контакты</a>
+      <a href="index.html" class="mobile-drawer__link">Главная</a>
+      <a href="directions.html" class="mobile-drawer__link">Виды освещения</a>
+      <a href="portfolio.html" class="mobile-drawer__link">Портфолио</a>
+      <a href="stages.html" class="mobile-drawer__link">Этапы работ</a>
+      <a href="about.html" class="mobile-drawer__link">О нас</a>
+      <a href="contacts.html" class="mobile-drawer__link">Контакты</a>
     </div>
     <div class="mobile-drawer__foot">
       <div>Россия, г. Москва<br />Краснобогатырская д. 44с1</div>
       <a href="tel:+74955325352" style="color:#fff;font-size:18px;font-weight:500;">+7 495 532 53 52</a>
       <a href="mailto:info@artrays.ru" style="color:var(--accent-warm);">info@artrays.ru</a>
-      <a href="#create" class="wipe-btn wipe-btn--lg" data-close-drawer>Связаться с нами</a>
+      <a href="contacts.html" class="wipe-btn wipe-btn--lg">Связаться с нами</a>
     </div>
   </nav>
 
   <main>
-    <!-- ====================================================================
-         SECTION 1: PINNED SCROLL-MORPH HERO (svet-expert.com signature!)
-         Scroll morphs fullscreen night scene -> diagonal light-beam slash,
-         while 6 directions fly in from left & right around the beam!
-         ==================================================================== -->
+
+    <!-- LEVEL 1 HERO: Pinned Scroll-Morph Diagonal Light Beam -->
     <section class="hero-stage" id="begin">
       <div class="hero-pin" id="heroStage">
         <div class="hero-beam-aura" id="heroBeamAura" aria-hidden="true"></div>
@@ -223,7 +234,6 @@
           </div>
         </div>
 
-        <!-- Arrival Screen (Scroll 0%) -->
         <div class="container hero-arrival" id="heroArrival">
           <div class="hero-arrival__eyebrow once-in">Шедевры эпохи освещения · Москва</div>
           <h1 class="hero-arrival__title once-in">Архитектурно-художественное освещение</h1>
@@ -239,219 +249,135 @@
           </div>
         </div>
 
-        <!-- Flying Directions Around Diagonal Light Beam (Scroll 20% -> 75%) -->
+        <!-- Mid-Scroll Flying Directions (link directly to Level 3 detail pages!) -->
         <div class="hero-fly-layer">
           <div class="container">
             <div class="hero-fly-grid">
-              <a href="#band-bridges" class="fly-item fly-item--left" data-hero-img="assets/cat-1.png" data-cursor="Мосты ↗">
+              <a href="projects/mosty-i-avtodorogi.html" class="fly-item fly-item--left" data-hero-img="assets/cat-1.png" data-cursor="Открыть ↗">
                 <span class="fly-item__text">Мосты и автодороги</span>
                 <span class="fly-item__num">01</span>
               </a>
-              <a href="#band-heritage" class="fly-item fly-item--right" data-hero-img="assets/cat-2.png" data-cursor="Парки ↗">
+              <a href="projects/parki-i-naberezhnye.html" class="fly-item fly-item--right" data-hero-img="assets/cat-2.png" data-cursor="Открыть ↗">
                 <span class="fly-item__num">02</span>
                 <span class="fly-item__text">Парки и набережные</span>
               </a>
 
-              <a href="#band-heritage" class="fly-item fly-item--left" data-hero-img="assets/cat-3.png" data-cursor="ОКН ↗">
+              <a href="projects/pamyatniki-okn.html" class="fly-item fly-item--left" data-hero-img="assets/cat-3.png" data-cursor="Открыть ↗">
                 <span class="fly-item__text">Памятники и ОКН</span>
                 <span class="fly-item__num">03</span>
               </a>
-              <a href="#band-facades" class="fly-item fly-item--right" data-hero-img="assets/cat-4.png" data-cursor="Спорт ↗">
+              <a href="projects/sportivnye-obekty.html" class="fly-item fly-item--right" data-hero-img="assets/cat-4.png" data-cursor="Открыть ↗">
                 <span class="fly-item__num">04</span>
                 <span class="fly-item__text">Спортивные объекты</span>
               </a>
 
-              <a href="#band-facades" class="fly-item fly-item--left" data-hero-img="assets/cat-5.png" data-cursor="БЦ и ТЦ ↗">
+              <a href="projects/fasady-zhk-bc.html" class="fly-item fly-item--left" data-hero-img="assets/cat-5.png" data-cursor="Открыть ↗">
                 <span class="fly-item__text">Торговые и БЦ</span>
                 <span class="fly-item__num">05</span>
               </a>
-              <a href="#band-facades" class="fly-item fly-item--right" data-hero-img="assets/cat-6.png" data-cursor="ЖК ↗">
+              <a href="projects/tonneli-asuo.html" class="fly-item fly-item--right" data-hero-img="assets/stage-d.png" data-cursor="Открыть ↗">
                 <span class="fly-item__num">06</span>
-                <span class="fly-item__text">ЖК и дворы</span>
+                <span class="fly-item__text">Тоннели и АСУО</span>
               </a>
             </div>
 
             <div class="hero-fly-pills">
-              <a href="#stages" class="fly-pill">Концепция и визуализация</a>
-              <a href="#stages" class="fly-pill">Согласование в ДКН</a>
-              <a href="#production" class="fly-pill">Производство в Москве</a>
-              <a href="#stages" class="fly-pill">Поставка, СМР и ПНР</a>
-              <a href="#create" class="fly-pill" style="border-color:var(--accent);color:#fff;">Пригласить в тендер →</a>
+              <a href="directions.html" class="fly-pill">Все виды освещения</a>
+              <a href="portfolio.html" class="fly-pill">Портфолио решений</a>
+              <a href="stages.html" class="fly-pill">5 этапов и 16 разделов РД</a>
+              <a href="about.html" class="fly-pill">Производство в Москве</a>
+              <a href="contacts.html" class="fly-pill" style="border-color:var(--accent);color:#fff;">Пригласить в тендер →</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         SECTION 2: EDITORIAL PROJECT BANDS (svet-expert.com .mini-project__line)
-         ==================================================================== -->
-    <section class="section" id="portfolio">
+    <!-- LEVEL 1 SHOWCASE: 3 Curated Editorial Bands linking to Level 2 & Level 3 -->
+    <section class="section">
       <div class="container">
         <div class="section__head">
           <div>
-            <span class="kicker">Решения и объекты</span>
-            <h2 class="display-h2">Работаем со всеми видами наружного освещения</h2>
+            <span class="kicker">Витрина решений</span>
+            <h2 class="display-h2">Ключевые направления</h2>
           </div>
-          <p class="section__desc">
-            Выполняем АХП-раздел полного цикла — напрямую для заказчика или как профильный соисполнитель
-            у дорожных и строительных генподрядчиков.
-          </p>
+          <div>
+            <p class="section__desc" style="margin-bottom:20px;">
+              Откройте любое направление для изучения состава работ, документации и инженерных решений.
+            </p>
+            <a href="portfolio.html" class="editorial-link">Перейти в портфолио <span>→</span></a>
+          </div>
         </div>
 
         <div class="project-bands">
-          <!-- Band 01: Bridges & Tunnels -->
-          <div class="project-band" id="band-bridges">
+          <div class="project-band">
             <div class="project-band__top-line"></div>
             <div class="project-band__grid">
               <div class="project-band__info">
                 <span class="project-band__idx">01 / ИНФРАСТРУКТУРА</span>
-                <h3 class="project-band__title">Мосты, автодороги и тоннели</h3>
+                <h3 class="project-band__title">Мосты, дороги и тоннели</h3>
                 <p class="project-band__text">
-                  Архитектурно-художественная подсветка мостовых пролётов, опор и развязок, а также адаптивные
-                  системы управления освещением транспортных тоннелей с учётом ГОСТ Р 58310.
+                  АХП мостовых сооружений и адаптивное освещение тоннелей по ГОСТ Р 58310 в связке с дорожными генподрядчиками.
                 </p>
-                <button type="button" class="editorial-link" data-drawer-toggle="connect" data-prefill="Мосты, автодороги и тоннели">
-                  Обсудить объект <span>↗</span>
-                </button>
+                <a href="directions.html" class="editorial-link">Все направления <span>↗</span></a>
               </div>
-
               <div class="project-band__plates">
-                <article class="plate" data-cursor="Подробнее"
-                  data-case-title="Архитектурно-художественная подсветка мостов и автодорог"
-                  data-case-img="assets/cat-1.png"
-                  data-case-scope="Комплексное архитектурное освещение пролётных строений, опор, вант и подъездных развязок с учётом ветровых, вибрационных и климатических нагрузок. Работаем в связке с дорожными генподрядчиками — от концепции до сдачи и подписания КС."
-                  data-case-points="Светотехнический расчёт и 3D-визуализация вечернего облика|Разработка узлов крепления светильников на металлоконструкции и опоры|Динамические и статические сценарии управления (DMX / АСУО)|Адаптация и выпуск светильников на собственном производстве в Москве с гарантией от 5 лет|Поставка, СМР, пусконаладка и сопровождение сдачи заказчику">
+                <a href="projects/mosty-i-avtodorogi.html" class="plate" data-cursor="Открыть кейс">
                   <div class="plate__media">
-                    <img src="assets/cat-1.png" alt="Мосты и автодороги — архитектурная подсветка" loading="lazy" />
+                    <img src="assets/cat-1.png" alt="Мосты и автодороги" loading="lazy" />
                     <div class="plate__shine"></div>
                   </div>
                   <div class="plate__meta">
                     <h4 class="plate__name">Мосты и автодороги</h4>
-                    <span class="plate__tag">АХП · Генподряд</span>
+                    <span class="plate__tag">АХП · Генподряд →</span>
                   </div>
-                  <p class="plate__sub">Узлы крепления, DMX-сценарии, виброустойчивая оптика</p>
-                </article>
-
-                <article class="plate plate--offset" data-cursor="Подробнее"
-                  data-case-title="Адаптивное освещение тоннелей и системы управления АСУО"
-                  data-case-img="assets/stage-d.png"
-                  data-case-scope="Инженерные системы зонального и адаптивного управления освещением транспортных тоннелей с учётом требований ГОСТ Р 58310, времени суток, интенсивности потока и аварийных сценариев."
-                  data-case-points="Расчёт кривых адаптации яркости по зонам тоннеля с учётом ГОСТ Р 58310|Системы автоматического управления освещением (АСУО) и динамического ведения потока|Компоновка щитов, однолинейные схемы, кабельный журнал и спецификация|Производство и модернизация линейных LED-светильников под проектные условия|Пусконаладочные работы и гарантийное сопровождение от 5 лет">
+                </a>
+                <a href="projects/tonneli-asuo.html" class="plate plate--offset" data-cursor="Открыть кейс">
                   <div class="plate__media">
-                    <img src="assets/stage-d.png" alt="Адаптивное освещение тоннелей и линейные LED-светильники" loading="lazy" />
+                    <img src="assets/stage-d.png" alt="Транспортные тоннели и АСУО" loading="lazy" />
                     <div class="plate__shine"></div>
                   </div>
                   <div class="plate__meta">
                     <h4 class="plate__name">Тоннели и АСУО</h4>
-                    <span class="plate__tag">ГОСТ Р 58310</span>
+                    <span class="plate__tag">ГОСТ Р 58310 →</span>
                   </div>
-                  <p class="plate__sub">Зональное управление яркостью и линейные LED-приборы</p>
-                </article>
+                </a>
               </div>
             </div>
           </div>
 
-          <!-- Band 02: Heritage & Parks -->
-          <div class="project-band" id="band-heritage">
+          <div class="project-band">
             <div class="project-band__top-line"></div>
             <div class="project-band__grid">
               <div class="project-band__info">
-                <span class="project-band__idx">02 / НАСЛЕДИЕ И СРЕДА</span>
-                <h3 class="project-band__title">Памятники, ОКН, парки и набережные</h3>
+                <span class="project-band__idx">02 / НАСЛЕДИЕ И АРХИТЕКТУРА</span>
+                <h3 class="project-band__title">ОКН, парки и городские фасады</h3>
                 <p class="project-band__text">
-                  Бережное архитектурное и ландшафтное освещение исторических ансамблей, монументов
-                  и общественных территорий с полным сопровождением согласований в Департаменте культурного наследия.
+                  Деликатная подсветка памятников с согласованием в ДКН, ландшафтный свет набережных, фасады ЖК, БЦ и арен.
                 </p>
-                <button type="button" class="editorial-link" data-drawer-toggle="connect" data-prefill="Памятники, ОКН, парки и набережные">
-                  Обсудить объект <span>↗</span>
-                </button>
+                <a href="portfolio.html" class="editorial-link">Смотреть портфолио <span>↗</span></a>
               </div>
-
               <div class="project-band__plates">
-                <article class="plate" data-cursor="Подробнее"
-                  data-case-title="Памятники и объекты культурного наследия"
-                  data-case-img="assets/stage-e.png"
-                  data-case-scope="Деликатное архитектурно-художественное освещение памятников и исторических фасадов с сохранением пластики карнизов, колонн и скульптуры. Проходим все экспертизы, включая согласования в Департаменте культурного наследия."
-                  data-case-points="Предпроектное исследование объекта и презентационный альбом|Подбор точной оптики и цветовой температуры без паразитной засветки|Сопровождение согласований в Департаменте культурного наследия|Щадящие узлы крепления и скрытая прокладка трасс|Финальная юстировка приборов на объекте">
+                <a href="projects/pamyatniki-okn.html" class="plate" data-cursor="Открыть кейс">
                   <div class="plate__media">
-                    <img src="assets/stage-e.png" alt="Исторические здания и объекты культурного наследия" loading="lazy" />
+                    <img src="assets/stage-e.png" alt="Памятники и ОКН" loading="lazy" />
                     <div class="plate__shine"></div>
                   </div>
                   <div class="plate__meta">
                     <h4 class="plate__name">Памятники и ОКН</h4>
-                    <span class="plate__tag">Согласование в ДКН</span>
+                    <span class="plate__tag">Согласование в ДКН →</span>
                   </div>
-                  <p class="plate__sub">Исторические фасады, монументы и деликатный монтаж</p>
-                </article>
-
-                <article class="plate plate--offset" data-cursor="Подробнее"
-                  data-case-title="Парки, скверы и городские набережные"
-                  data-case-img="assets/cat-2.png"
-                  data-case-scope="Формирование комфортной, безопасной и живописной вечерней среды для парковых ансамблей, прогулочных маршрутов, зелёных массивов и набережных."
-                  data-case-points="Световой мастер-план территории и зонирование сценариев|Карта траншей, схема устройства траншей и схема установки опор|Энергоэффективное оборудование с защитой от влаги и вандализма|СМР, подключение к автоматике и пусконаладочные работы">
+                </a>
+                <a href="projects/fasady-zhk-bc.html" class="plate plate--offset" data-cursor="Открыть кейс">
                   <div class="plate__media">
-                    <img src="assets/cat-2.png" alt="Парки и набережные — ландшафтное освещение" loading="lazy" />
-                    <div class="plate__shine"></div>
-                  </div>
-                  <div class="plate__meta">
-                    <h4 class="plate__name">Парки и набережные</h4>
-                    <span class="plate__tag">Ландшафтный свет</span>
-                  </div>
-                  <p class="plate__sub">Прогулочные маршруты, кроны деревьев и прибрежные зоны</p>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <!-- Band 03: Facades, Residential, Commercial & Sports -->
-          <div class="project-band" id="band-facades">
-            <div class="project-band__top-line"></div>
-            <div class="project-band__grid">
-              <div class="project-band__info">
-                <span class="project-band__idx">03 / ГОРОДСКАЯ АРХИТЕКТУРА</span>
-                <h3 class="project-band__title">ЖК, бизнес-центры и спортивные арены</h3>
-                <p class="project-band__text">
-                  Формируем новый вечерний облик зданий, превращаем объект в узнаваемую достопримечательность
-                  и повышаем его коммерческую привлекательность для девелоперов и владельцев недвижимости.
-                </p>
-                <button type="button" class="editorial-link" data-drawer-toggle="connect" data-prefill="Фасады ЖК, БЦ и спортивные объекты">
-                  Обсудить объект <span>↗</span>
-                </button>
-              </div>
-
-              <div class="project-band__plates">
-                <article class="plate" data-cursor="Подробнее"
-                  data-case-title="Жилые комплексы, дворы, торговые и бизнес-центры"
-                  data-case-img="assets/cat-6.png"
-                  data-case-scope="Безбликовое архитектурно-художественное освещение жилых комплексов, входных групп, дворов, торговых и бизнес-центров. Полный комплект из 16 разделов рабочей документации и собственное производство светильников."
-                  data-case-points="Концепция освещения, 3D-визуализация и презентационный альбом|16 разделов проектной и технической документации|Индивидуальная покраска и адаптация корпусов под фасад|Монтаж, настройка сценариев и помощь до полного подписания КС">
-                  <div class="plate__media">
-                    <img src="assets/cat-6.png" alt="Жилые комплексы, дворы и бизнес-центры" loading="lazy" />
+                    <img src="assets/cat-6.png" alt="Жилые комплексы и БЦ" loading="lazy" />
                     <div class="plate__shine"></div>
                   </div>
                   <div class="plate__meta">
                     <h4 class="plate__name">ЖК, дворы и БЦ</h4>
-                    <span class="plate__tag">16 разделов РД</span>
+                    <span class="plate__tag">16 разделов РД →</span>
                   </div>
-                  <p class="plate__sub">Безбликовый фасадный свет и рост ценности объекта</p>
-                </article>
-
-                <article class="plate plate--offset" data-cursor="Подробнее"
-                  data-case-title="Спортивные объекты и стадионы"
-                  data-case-img="assets/cat-4.png"
-                  data-case-scope="Монументальная архитектурная подсветка фасадов стадионов, арен и прилегающих спортивных пространств с возможностью праздничных и событийных световых сценариев."
-                  data-case-points="Архитектурная концепция и расчёт освещённости|Мощные прожекторы и линейные системы собственного производства|Интеграция со сценарным управлением для матчей и событий|Поставка, монтаж, ПНР и гарантия от 5 лет">
-                  <div class="plate__media">
-                    <img src="assets/cat-4.png" alt="Спортивные объекты — архитектурная подсветка" loading="lazy" />
-                    <div class="plate__shine"></div>
-                  </div>
-                  <div class="plate__meta">
-                    <h4 class="plate__name">Спортивные объекты</h4>
-                    <span class="plate__tag">Событийный свет</span>
-                  </div>
-                  <p class="plate__sub">Выразительные фасады арен, стадионов и территорий</p>
-                </article>
+                </a>
               </div>
             </div>
           </div>
@@ -459,10 +385,8 @@
       </div>
     </section>
 
-    <!-- ====================================================================
-         SECTION 3: OPPOSITE-SCROLL KINETIC MARQUEE (svet-expert.com bf()!)
-         ==================================================================== -->
-    <section class="kinetic-section" id="kineticSection" aria-label="Наши клиенты и ключевые преимущества">
+    <!-- KINETIC OPPOSITE-SCROLL MARQUEE -->
+    <section class="kinetic-section" id="kineticSection" aria-label="Наши клиенты и преимущества">
       <div class="kinetic-track" id="kineticLeft">
         <span class="kinetic-track__item">Застройщики</span>
         <span class="kinetic-track__item">Проектировщики</span>
@@ -471,7 +395,6 @@
         <span class="kinetic-track__item">Управляющие компании</span>
         <span class="kinetic-track__item">Владельцы недвижимости</span>
         <span class="kinetic-track__item">Застройщики</span>
-        <span class="kinetic-track__item">Проектировщики</span>
       </div>
       <div class="kinetic-track kinetic-track--outline" id="kineticRight">
         <span class="kinetic-track__item">Собственное производство в Москве</span>
@@ -479,419 +402,124 @@
         <span class="kinetic-track__item">Эффективность и эффектность</span>
         <span class="kinetic-track__item">Сопровождение до подписания КС</span>
         <span class="kinetic-track__item">Собственное производство в Москве</span>
-        <span class="kinetic-track__item">Гарантия от 5 лет</span>
       </div>
     </section>
 
-    <!-- ====================================================================
-         SECTION 4: INTERACTIVE STAGES + ACCORDIONS (svet-expert.com .stages!)
-         ==================================================================== -->
-    <section class="section" id="stages">
+    <!-- COMPACT HOME TEASER -> LEVEL 2 PAGES (stages.html & about.html) -->
+    <section class="section">
+      <div class="container">
+        <div class="home-split-teaser">
+          <div>
+            <span class="kicker">Полный цикл в Москве</span>
+            <h2 class="display-h2" style="margin-bottom:22px;">От концепции до завода и сдачи КС</h2>
+            <p class="section__desc" style="margin-bottom:28px;">
+              Изучите подробный состав всех 5 этапов, 16 разделов документации и возможности нашего собственного производства.
+            </p>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <a href="stages.html" class="wipe-btn wipe-btn--lg">Этапы и документация →</a>
+              <a href="about.html" class="wipe-btn wipe-btn--outline wipe-btn--lg">О бюро и заводе</a>
+            </div>
+          </div>
+
+          <ul class="home-teaser-list">
+            <li>
+              <div><span class="home-teaser-list__n">01</span><span class="home-teaser-list__t">Создание концепции</span></div>
+              <span class="home-teaser-list__s">Бриф · 3D · Альбом</span>
+            </li>
+            <li>
+              <div><span class="home-teaser-list__n">02</span><span class="home-teaser-list__t">Согласование</span></div>
+              <span class="home-teaser-list__s">Экспертизы · ДКН</span>
+            </li>
+            <li>
+              <div><span class="home-teaser-list__n">03</span><span class="home-teaser-list__t">Документация</span></div>
+              <span class="home-teaser-list__s">16 разделов РД</span>
+            </li>
+            <li>
+              <div><span class="home-teaser-list__n">04</span><span class="home-teaser-list__t">Поставка и монтаж</span></div>
+              <span class="home-teaser-list__s">Завод в Москве · ПНР</span>
+            </li>
+            <li>
+              <div><span class="home-teaser-list__n">05</span><span class="home-teaser-list__t">Поддержка</span></div>
+              <span class="home-teaser-list__s">Гарантия от 5 лет · КС</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CURSOR-FOLLOW DIRECTORY (links directly to Level 3 pages!) -->
+    <section class="section lighting-directory" style="border-top:1px solid var(--line);">
       <div class="container">
         <div class="section__head">
           <div>
-            <span class="kicker">Процесс</span>
-            <h2 class="display-h2">Этапы работ</h2>
+            <span class="kicker">Каталог направлений</span>
+            <h2 class="display-h2">Освещение объектов и территорий</h2>
           </div>
           <p class="section__desc">
-            Берём на себя полный цикл реализации — от первичного брифа и альбома концепции
-            до производства, монтажа и гарантийной поддержки.
-          </p>
-        </div>
-
-        <div class="stages-grid">
-          <!-- Left: Numbered Paginator + Live Crossfade Artwork -->
-          <div class="stages-left">
-            <div class="stages-pag" role="tablist" aria-label="Выбор этапа работ">
-              <button type="button" class="stages-pag__btn is-active" role="tab" aria-selected="true">
-                <span class="stages-pag__left"><span class="stages-pag__num">01</span><span class="stages-pag__title">Создание концепции</span></span>
-                <span class="stages-pag__dot"></span>
-              </button>
-              <button type="button" class="stages-pag__btn" role="tab" aria-selected="false">
-                <span class="stages-pag__left"><span class="stages-pag__num">02</span><span class="stages-pag__title">Согласование</span></span>
-                <span class="stages-pag__dot"></span>
-              </button>
-              <button type="button" class="stages-pag__btn" role="tab" aria-selected="false">
-                <span class="stages-pag__left"><span class="stages-pag__num">03</span><span class="stages-pag__title">Документация</span></span>
-                <span class="stages-pag__dot"></span>
-              </button>
-              <button type="button" class="stages-pag__btn" role="tab" aria-selected="false">
-                <span class="stages-pag__left"><span class="stages-pag__num">04</span><span class="stages-pag__title">Поставка и монтаж</span></span>
-                <span class="stages-pag__dot"></span>
-              </button>
-              <button type="button" class="stages-pag__btn" role="tab" aria-selected="false">
-                <span class="stages-pag__left"><span class="stages-pag__num">05</span><span class="stages-pag__title">Поддержка</span></span>
-                <span class="stages-pag__dot"></span>
-              </button>
-            </div>
-
-            <div class="stages-photo-frame">
-              <img src="assets/stage-c.png" alt="Создание концепции освещения" class="is-active" />
-              <img src="assets/stage-a.png" alt="Согласование и прохождение экспертиз" />
-              <img src="assets/stage-b.png" alt="Разработка проектной и технической документации" />
-              <img src="assets/stage-d.png" alt="Поставка и монтаж светового оборудования" />
-              <img src="assets/stage-e.png" alt="Поддержка, сдача объекта и гарантия" />
-            </div>
-          </div>
-
-          <!-- Right: Active Stage Slide with Interactive Expanding Accordions -->
-          <div class="stages-slides">
-            <!-- 01 -->
-            <div class="stage-slide is-active">
-              <h3 class="stage-slide__heading">01. Создание концепции</h3>
-              <p class="stage-slide__lead">
-                Наши специалисты поддерживают тесный контакт с клиентом на протяжении всей работы.
-                Индивидуальный подход — ключевой фактор на пути к эстетичному, функциональному и комфортному решению.
-              </p>
-              <div class="accordion">
-                <div class="acc-item is-open">
-                  <button type="button" class="acc-item__trigger" aria-expanded="true">
-                    <span>01 · Бриф и согласование технического задания</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Фиксируем архитектурные задачи, требования заказчика, нормативные ограничения, бюджетные ориентиры и график реализации.</div></div></div>
-                </div>
-                <div class="acc-item">
-                  <button type="button" class="acc-item__trigger" aria-expanded="false">
-                    <span>02 · Исследование объекта и территории</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Анализируем материалы фасадов, точки обзора, окружающую световую среду и инженерные возможности подключения.</div></div></div>
-                </div>
-                <div class="acc-item">
-                  <button type="button" class="acc-item__trigger" aria-expanded="false">
-                    <span>03 · Разработка концепции освещения</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Формируем световую композицию, приёмы подсветки, цветовые температуры и сценарии работы (повседневный, праздничный, дежурный).</div></div></div>
-                </div>
-                <div class="acc-item">
-                  <button type="button" class="acc-item__trigger" aria-expanded="false">
-                    <span>04 · Создание визуализации</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Показываем фотореалистичный вечерний облик объекта в ключевых ракурсах до начала закупок и монтажа.</div></div></div>
-                </div>
-                <div class="acc-item">
-                  <button type="button" class="acc-item__trigger" aria-expanded="false">
-                    <span>05 · Оформление в виде презентационного альбома</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Передаём структурированный альбом концепции, готовый к защите перед инвесторами, градостроительными советами и комиссиями.</div></div></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 02 -->
-            <div class="stage-slide">
-              <h3 class="stage-slide__heading">02. Согласование</h3>
-              <p class="stage-slide__lead">
-                Оказываем всестороннюю помощь при прохождении согласований и экспертиз на протяжении всей совместной работы.
-              </p>
-              <div class="accordion">
-                <div class="acc-item is-open">
-                  <button type="button" class="acc-item__trigger" aria-expanded="true">
-                    <span>Согласования в Департаменте культурного наследия</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Опыт подготовки и защиты проектных материалов по объектам культурного наследия (ОКН) с соблюдением охранных требований и щадящих узлов крепления.</div></div></div>
-                </div>
-                <div class="acc-item">
-                  <button type="button" class="acc-item__trigger" aria-expanded="false">
-                    <span>Сопровождение экспертиз и технических комиссий</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Оперативно отрабатываем замечания экспертов, подтверждаем светотехнические расчёты и согласуем технические решения со смежниками.</div></div></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 03 -->
-            <div class="stage-slide">
-              <h3 class="stage-slide__heading">03. Документация</h3>
-              <p class="stage-slide__lead">
-                Разрабатываем мастер-планы, дизайн-проекты, полноценную проектную и техническую документацию — все 16 разделов для монтажа и экспертизы.
-              </p>
-              <div class="accordion">
-                <div class="acc-item is-open">
-                  <button type="button" class="acc-item__trigger" aria-expanded="true">
-                    <span>Светотехника, планы и узлы крепления</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">
-                    <div class="doc-pills">
-                      <span class="doc-pill">Общие данные</span>
-                      <span class="doc-pill">План расположения светильников</span>
-                      <span class="doc-pill">Схема установки опор</span>
-                      <span class="doc-pill">Узлы крепления светильников</span>
-                      <span class="doc-pill">Расчёты</span>
-                      <span class="doc-pill">Пояснительная записка</span>
-                    </div>
-                  </div></div></div>
-                </div>
-                <div class="acc-item is-open">
-                  <button type="button" class="acc-item__trigger" aria-expanded="true">
-                    <span>Электротехника, трассы и управление</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">
-                    <div class="doc-pills">
-                      <span class="doc-pill">План трасс кабельных линий</span>
-                      <span class="doc-pill">Однолинейные схемы</span>
-                      <span class="doc-pill">Компоновка щитов</span>
-                      <span class="doc-pill">Структурная схема освещения</span>
-                      <span class="doc-pill">Схема управления</span>
-                      <span class="doc-pill">Карта траншей</span>
-                      <span class="doc-pill">Схема устройства траншей</span>
-                    </div>
-                  </div></div></div>
-                </div>
-                <div class="acc-item">
-                  <button type="button" class="acc-item__trigger" aria-expanded="false">
-                    <span>Спецификации и объёмы работ</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">
-                    <div class="doc-pills">
-                      <span class="doc-pill">Кабельный журнал</span>
-                      <span class="doc-pill">Спецификация оборудования</span>
-                      <span class="doc-pill">Ведомость объёмов работ</span>
-                    </div>
-                  </div></div></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 04 -->
-            <div class="stage-slide">
-              <h3 class="stage-slide__heading">04. Поставка и монтаж</h3>
-              <p class="stage-slide__lead">
-                Выполняем поставку и монтаж оборудования, подключаем к системам управления, проводим пусконаладочные работы.
-              </p>
-              <div class="accordion">
-                <div class="acc-item is-open">
-                  <button type="button" class="acc-item__trigger" aria-expanded="true">
-                    <span>Комплектация и поставка оборудования</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Выпускаем светотехническое оборудование на собственном производстве в Москве и комплектуем объект строго в проектные сроки.</div></div></div>
-                </div>
-                <div class="acc-item">
-                  <button type="button" class="acc-item__trigger" aria-expanded="false">
-                    <span>Монтаж, подключение систем управления и ПНР</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Прокладываем трассы, монтируем светильники и шкафы управления, выполняем юстировку оптики и программирование световых сценариев.</div></div></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 05 -->
-            <div class="stage-slide">
-              <h3 class="stage-slide__heading">05. Поддержка</h3>
-              <p class="stage-slide__lead">
-                Оказываем поддержку в сдаче объекта, обеспечиваем гарантийное и постгарантийное обслуживание.
-              </p>
-              <div class="accordion">
-                <div class="acc-item is-open">
-                  <button type="button" class="acc-item__trigger" aria-expanded="true">
-                    <span>Подтверждение проектных решений инженерами завода-производителя</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Прямая инженерная экспертиза завода исключает ошибки подбора оптики, питания и терморежима.</div></div></div>
-                </div>
-                <div class="acc-item">
-                  <button type="button" class="acc-item__trigger" aria-expanded="false">
-                    <span>Модернизация изделий под проектные условия эксплуатации</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Адаптируем крепления, степень защиты, оптику и корпуса под конкретный фасад, мост или климат.</div></div></div>
-                </div>
-                <div class="acc-item">
-                  <button type="button" class="acc-item__trigger" aria-expanded="false">
-                    <span>Честная гарантия на оборудование от 5 лет</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Прямые гарантийные обязательства от завода-производителя и постгарантийный сервис.</div></div></div>
-                </div>
-                <div class="acc-item">
-                  <button type="button" class="acc-item__trigger" aria-expanded="false">
-                    <span>Помощь в сдаче объекта до полного подписания КС</span>
-                    <span class="acc-item__icon"></span>
-                  </button>
-                  <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Сопровождаем приёмку и оперативно устраняем возникшие замечания вплоть до закрытия актов КС-2 / КС-3.</div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 5: MANIFESTO SCRUB-READ ("Эпоха освещения") + PRODUCTION
-         ==================================================================== -->
-    <section class="section" id="about" style="border-top:1px solid var(--line);">
-      <div class="container">
-        <div class="manifesto-wrap">
-          <span class="kicker">Философия Art Rays</span>
-          <h2 class="display-h2">Эпоха освещения</h2>
-
-          <div class="manifesto-lines">
-            <p class="manifesto-line">
-              Эпоха архитектурного освещения — период первой половины XXI века, характерный стремительным развитием сферы архитектурно-художественного освещения.
-            </p>
-            <p class="manifesto-line">
-              По вечерам в городах загорались миллионы архитектурных светильников, закреплённых на фасадах, опорах и мостах. Свет отражался от фасадов, карнизов и колонн, удивительным образом изменяя и дополняя внешний облик зданий.
-            </p>
-            <p class="manifesto-line">
-              Мастерство светового дизайна расположилось на пересечении технологии и искусства. В своей работе мы всегда стремимся к совершенству в этом непростом сочетании.
-            </p>
-            <p class="manifesto-line manifesto-line--accent">
-              Не секрет, что свет должен быть одновременно функциональным, комфортным и красивым. Секрет, как и всегда, в пропорции.
-            </p>
-          </div>
-        </div>
-
-        <div class="skyline-parallax">
-          <img src="assets/hero-city.png" alt="Вечерняя панорама архитектурного освещения — Art Rays" loading="lazy" />
-        </div>
-
-        <!-- Own Production in Moscow -->
-        <div class="prod-banner" id="production">
-          <div class="prod-banner__body">
-            <div>
-              <span class="kicker">Инженерная база</span>
-              <h2 class="display-h2" style="font-size:clamp(28px,3.2vw,48px);margin-bottom:20px;">
-                Собственное производство оборудования в Москве
-              </h2>
-              <p class="section__desc" style="color:var(--text-2);margin-bottom:14px;">
-                Позволяет нам гибко подходить к реализации любых идей.
-              </p>
-              <p class="section__desc">
-                Мы разрабатываем оборудование в соответствии с проектом, условиями эксплуатации,
-                пожеланиями и требованиями заказчика.
-              </p>
-            </div>
-
-            <div class="prod-stats">
-              <div>
-                <div class="prod-stat__val" data-count-to="5" data-prefix="от " data-suffix=" лет">от 5 лет</div>
-                <div class="prod-stat__lbl">Честная гарантия на оборудование от завода-производителя</div>
-              </div>
-              <div>
-                <div class="prod-stat__val" data-count-to="16" data-suffix=" разд.">16 разд.</div>
-                <div class="prod-stat__lbl">Полный комплект проектной и технической документации</div>
-              </div>
-              <div>
-                <div class="prod-stat__val" data-count-to="100" data-suffix="%">100%</div>
-                <div class="prod-stat__lbl">Подтверждение проектных решений инженерами завода</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="prod-banner__media">
-            <img src="assets/production-card.png" alt="Собственное производство светотехнического оборудования в Москве" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 6: INTERACTIVE CURSOR-FOLLOW DIRECTORY (svet-expert.com vf()!)
-         ==================================================================== -->
-    <section class="section lighting-directory" id="directions" style="border-top:1px solid var(--line);">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <span class="kicker">Освещение объектов и территорий</span>
-            <h2 class="display-h2">Выберите тип вашего объекта</h2>
-          </div>
-          <p class="section__desc">
-            Наведите на направление для просмотра и нажмите, чтобы сразу передать вводные инженерам АртРэйс.
+            Наведите на направление для предпросмотра и перейдите на детальную страницу объекта.
           </p>
         </div>
 
         <ul class="dir-list">
-          <li class="dir-row" data-preview="assets/cat-1.png" data-drawer-toggle="connect" data-prefill="Мосты и автодороги">
-            <span class="dir-row__num">01</span>
-            <span class="dir-row__title">Мосты и автодороги</span>
-            <span class="dir-row__cta">Обсудить ↗</span>
-            <span class="dir-row__border"></span>
+          <li>
+            <a href="projects/mosty-i-avtodorogi.html" class="dir-row" data-preview="assets/cat-1.png">
+              <span class="dir-row__num">01</span>
+              <span class="dir-row__title">Мосты и автодороги</span>
+              <span class="dir-row__cta">Открыть →</span>
+              <span class="dir-row__border"></span>
+            </a>
           </li>
-          <li class="dir-row" data-preview="assets/cat-2.png" data-drawer-toggle="connect" data-prefill="Парки и набережные">
-            <span class="dir-row__num">02</span>
-            <span class="dir-row__title">Парки и набережные</span>
-            <span class="dir-row__cta">Обсудить ↗</span>
-            <span class="dir-row__border"></span>
+          <li>
+            <a href="projects/tonneli-asuo.html" class="dir-row" data-preview="assets/stage-d.png">
+              <span class="dir-row__num">02</span>
+              <span class="dir-row__title">Транспортные тоннели и адаптивное АСУО</span>
+              <span class="dir-row__cta">Открыть →</span>
+              <span class="dir-row__border"></span>
+            </a>
           </li>
-          <li class="dir-row" data-preview="assets/cat-3.png" data-drawer-toggle="connect" data-prefill="Памятники и объекты культурного наследия">
-            <span class="dir-row__num">03</span>
-            <span class="dir-row__title">Памятники и объекты культурного наследия</span>
-            <span class="dir-row__cta">Обсудить ↗</span>
-            <span class="dir-row__border"></span>
+          <li>
+            <a href="projects/pamyatniki-okn.html" class="dir-row" data-preview="assets/cat-3.png">
+              <span class="dir-row__num">03</span>
+              <span class="dir-row__title">Памятники и объекты культурного наследия</span>
+              <span class="dir-row__cta">Открыть →</span>
+              <span class="dir-row__border"></span>
+            </a>
           </li>
-          <li class="dir-row" data-preview="assets/cat-4.png" data-drawer-toggle="connect" data-prefill="Спортивные объекты">
-            <span class="dir-row__num">04</span>
-            <span class="dir-row__title">Спортивные объекты</span>
-            <span class="dir-row__cta">Обсудить ↗</span>
-            <span class="dir-row__border"></span>
+          <li>
+            <a href="projects/parki-i-naberezhnye.html" class="dir-row" data-preview="assets/cat-2.png">
+              <span class="dir-row__num">04</span>
+              <span class="dir-row__title">Парки и набережные</span>
+              <span class="dir-row__cta">Открыть →</span>
+              <span class="dir-row__border"></span>
+            </a>
           </li>
-          <li class="dir-row" data-preview="assets/cat-5.png" data-drawer-toggle="connect" data-prefill="Торговые и бизнес-центры">
-            <span class="dir-row__num">05</span>
-            <span class="dir-row__title">Торговые и бизнес-центры</span>
-            <span class="dir-row__cta">Обсудить ↗</span>
-            <span class="dir-row__border"></span>
+          <li>
+            <a href="projects/fasady-zhk-bc.html" class="dir-row" data-preview="assets/cat-6.png">
+              <span class="dir-row__num">05</span>
+              <span class="dir-row__title">Жилые комплексы, дворы, торговые и бизнес-центры</span>
+              <span class="dir-row__cta">Открыть →</span>
+              <span class="dir-row__border"></span>
+            </a>
           </li>
-          <li class="dir-row" data-preview="assets/cat-6.png" data-drawer-toggle="connect" data-prefill="Жилые комплексы и дворы">
-            <span class="dir-row__num">06</span>
-            <span class="dir-row__title">Жилые комплексы и дворы</span>
-            <span class="dir-row__cta">Обсудить ↗</span>
-            <span class="dir-row__border"></span>
-          </li>
-          <li class="dir-row" data-preview="assets/stage-d.png" data-drawer-toggle="connect" data-prefill="Адаптивное освещение тоннелей и АСУО">
-            <span class="dir-row__num">07</span>
-            <span class="dir-row__title">Транспортные тоннели и АСУО</span>
-            <span class="dir-row__cta">Обсудить ↗</span>
-            <span class="dir-row__border"></span>
+          <li>
+            <a href="projects/sportivnye-obekty.html" class="dir-row" data-preview="assets/cat-4.png">
+              <span class="dir-row__num">06</span>
+              <span class="dir-row__title">Спортивные объекты</span>
+              <span class="dir-row__cta">Открыть →</span>
+              <span class="dir-row__border"></span>
+            </a>
           </li>
         </ul>
-
-        <!-- Dual Principles: ЭФФЕКТИВНОСТЬ / ЭФФЕКТНОСТЬ -->
-        <div class="dual-grid" id="effect">
-          <div class="dual-card">
-            <h3 class="dual-card__head">ЭФФЕКТ<span>ИВНОСТЬ</span></h3>
-            <ul class="dual-list">
-              <li><span>01</span> Предлагаем индивидуальное решение</li>
-              <li><span>02</span> Сопровождаем на каждом этапе</li>
-              <li><span>03</span> Гарантируем сроки исполнения</li>
-              <li><span>04</span> Сохраняем обязательства после завершения проекта</li>
-            </ul>
-          </div>
-          <div class="dual-card">
-            <h3 class="dual-card__head">ЭФФЕКТ<span>НОСТЬ</span></h3>
-            <ul class="dual-list">
-              <li><span>01</span> Формируем новый вечерний облик здания</li>
-              <li><span>02</span> Превращаем в достопримечательность</li>
-              <li><span>03</span> Повышаем коммерческую привлекательность</li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         SECTION 7: UNDERLINE STUDIO FORM (#create)
-         ==================================================================== -->
-    <section class="section" id="create" style="border-top:1px solid var(--line);">
+    <section class="section" style="border-top:1px solid var(--line);">
       <div class="container">
         <div class="feedback-grid">
           <div>
-            <span class="kicker">Оставить заявку</span>
-            <h2 class="display-h2">Свяжитесь с нами</h2>
-            <p class="section__desc" style="margin-top:18px;">
-              Обсудим концепцию, подготовим светотехнический расчёт или подключимся к вашему тендеру как АХП-соисполнитель.
-            </p>
+            <span class="kicker">Связаться с бюро</span>
+            <h2 class="display-h2">Обсудим ваш объект?</h2>
+            <p class="section__desc" style="margin-top:18px;">Передайте исходные данные, запросите концепцию или пригласите нас в тендер.</p>
             <div class="contact-block">
               <div>
                 <div class="contact-item__label">Телефон</div>
@@ -901,34 +529,28 @@
                 <div class="contact-item__label">Почта</div>
                 <a href="mailto:info@artrays.ru" class="contact-item__val">info@artrays.ru</a>
               </div>
-              <div>
-                <div class="contact-item__label">Адрес</div>
-                <div class="contact-item__val" style="font-size:17px;color:var(--text-2);">
-                  Россия, г. Москва, Краснобогатырская д. 44с1, 107076
-                </div>
-              </div>
             </div>
           </div>
 
           <form class="u-form" data-inquiry-form>
             <div class="u-form__row">
               <div class="u-field">
-                <label for="mName">Имя*</label>
-                <input id="mName" name="name" type="text" placeholder="Иван" required />
+                <label for="fName">Имя*</label>
+                <input id="fName" name="name" type="text" placeholder="Иван" required />
               </div>
               <div class="u-field">
-                <label for="mPhone">Номер телефона*</label>
-                <input id="mPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
+                <label for="fPhone">Номер телефона*</label>
+                <input id="fPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
               </div>
             </div>
             <div class="u-form__row">
               <div class="u-field">
-                <label for="mEmail">Email</label>
-                <input id="mEmail" name="email" type="email" placeholder="name@company.ru" />
+                <label for="fEmail">Email</label>
+                <input id="fEmail" name="email" type="email" placeholder="name@company.ru" />
               </div>
               <div class="u-field">
-                <label for="mTopic">Тема заявки</label>
-                <select id="mTopic" name="topic">
+                <label for="fTopic">Тема заявки</label>
+                <select id="fTopic" name="topic">
                   <option value="Заказать проект">Заказать проект</option>
                   <option value="Пригласить в тендер">Пригласить в тендер</option>
                   <option value="Производство и подбор оборудования">Производство и подбор оборудования</option>
@@ -937,8 +559,8 @@
               </div>
             </div>
             <div class="u-field">
-              <label for="mComment">Комментарий</label>
-              <textarea id="mComment" name="comment" placeholder="Тип объекта, город, наличие исходных чертежей или сроки реализации"></textarea>
+              <label for="fComment">Комментарий</label>
+              <textarea id="fComment" name="comment" placeholder="Тип объекта, город, стадия проекта или сроки"></textarea>
             </div>
             <label class="file-drop">
               <span class="file-drop__name">Прикрепить файл (ТЗ, проект, чертежи)</span>
@@ -957,14 +579,16 @@
         </div>
       </div>
     </section>
+
+
   </main>
 
-  <!-- Footer -->
-  <footer class="footer" id="contacts">
+  <!-- Studio Footer -->
+  <footer class="footer">
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <a href="#begin" class="brand-logo" aria-label="ART RAYS">
+          <a href="index.html" class="brand-logo" aria-label="ART RAYS">
             <img src="assets/logo-artrays.svg" alt="ART RAYS" width="144" height="33" />
           </a>
           <p>
@@ -974,25 +598,25 @@
         </div>
 
         <div>
-          <h4 class="footer__heading">Направления</h4>
+          <h4 class="footer__heading">Виды освещения</h4>
           <ul class="footer__list">
-            <li><a href="#band-bridges">Мосты и автодороги</a></li>
-            <li><a href="#band-bridges">Тоннели и АСУО</a></li>
-            <li><a href="#band-heritage">Парки и набережные</a></li>
-            <li><a href="#band-heritage">Памятники и ОКН</a></li>
-            <li><a href="#band-facades">Спортивные объекты</a></li>
-            <li><a href="#band-facades">ЖК, дворы и БЦ</a></li>
+            <li><a href="projects/mosty-i-avtodorogi.html">Мосты и автодороги</a></li>
+            <li><a href="projects/tonneli-asuo.html">Тоннели и АСУО</a></li>
+            <li><a href="projects/pamyatniki-okn.html">Памятники и ОКН</a></li>
+            <li><a href="projects/parki-i-naberezhnye.html">Парки и набережные</a></li>
+            <li><a href="projects/fasady-zhk-bc.html">ЖК, дворы и БЦ</a></li>
+            <li><a href="projects/sportivnye-obekty.html">Спортивные объекты</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer__heading">Компания</h4>
           <ul class="footer__list">
-            <li><a href="#portfolio">Портфолио</a></li>
-            <li><a href="#stages">Этапы работ</a></li>
-            <li><a href="#about">Эпоха освещения</a></li>
-            <li><a href="#production">Производство</a></li>
-            <li><a href="#create">Оставить заявку</a></li>
+            <li><a href="directions.html">Виды освещения</a></li>
+            <li><a href="portfolio.html">Портфолио</a></li>
+            <li><a href="stages.html">Этапы работ</a></li>
+            <li><a href="about.html">О компании</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
           </ul>
         </div>
 
@@ -1016,17 +640,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Case Detail Modal -->
-  <div class="modal" id="modalCase" role="dialog" aria-modal="true" aria-labelledby="modalCaseTitle">
-    <div class="modal__dialog">
-      <div class="modal__head">
-        <h3 id="modalCaseTitle">Решение</h3>
-        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">×</button>
-      </div>
-      <div class="modal__body" id="modalCaseBody"></div>
-    </div>
-  </div>
 
   <!-- Legal Modal: Privacy Policy -->
   <div class="modal" id="modalPrivacy" role="dialog" aria-modal="true" aria-labelledby="modalPrivacyTitle">
@@ -1062,7 +675,6 @@
     </div>
   </div>
 
-  <!-- GSAP 3.12 + ScrollTrigger -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="main.js" defer></script>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мосты и автодороги — АртРэйс</title>
+  <meta name="description" content="Архитектурно-художественное и наружное освещение мостовых пролётов, опор, вант и дорожных развязок с поставкой и СМР под ключ." />
+  <meta property="og:title" content="Мосты и автодороги — АртРэйс" />
+  <meta property="og:description" content="Архитектурно-художественное и наружное освещение мостовых пролётов, опор, вант и дорожных развязок с поставкой и СМР под ключ." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+  <!-- Top Scroll Progress Line -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Smooth Multi-Page Transition Curtain -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true"></div>
+
+  <!-- Studio Cursor Follower -->
+  <div class="cursor-badge" id="cursorBadge" aria-hidden="true">Смотреть</div>
+
+  <!-- Floating Image Preview for Interactive Lighting Directory -->
+  <div class="dir-float-preview" id="dirFloatPreview" aria-hidden="true">
+    <img id="dirFloatPreviewImg" src="../assets/cat-1.png" alt="" />
+  </div>
+
+  <!-- Sticky Architectural Header -->
+  <header class="header" id="siteHeader">
+    <div class="container header__inner">
+      <div class="header__left">
+        <a href="../index.html" class="brand-logo" aria-label="АртРэйс — на главную">
+          <img src="../assets/logo-artrays.svg" alt="ART RAYS" width="132" height="30" />
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+          <button type="button" class="nav__link is-current" data-drawer-toggle="services" aria-expanded="false" aria-controls="drawerServices">
+            Виды освещения
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <a href="../portfolio.html" class="nav__link">Портфолио</a>
+          <a href="../stages.html" class="nav__link">Этапы работ</a>
+          <a href="../about.html" class="nav__link">О нас</a>
+          <a href="../contacts.html" class="nav__link">Контакты</a>
+        </nav>
+      </div>
+
+      <div class="header__right">
+        <a href="tel:+74955325352" class="header__phone">+7 495 532 53 52</a>
+        <button type="button" class="wipe-btn" data-drawer-toggle="connect" aria-expanded="false" aria-controls="drawerConnect">
+          Связаться
+        </button>
+        <button type="button" class="burger" data-drawer-toggle="mobile" aria-expanded="false" aria-controls="drawerMobile" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Top Full-Width Drawer: Виды освещения (Level 2 & direct links to Level 3) -->
+  <aside class="top-drawer" id="drawerServices" aria-label="Виды наружного освещения">
+    <div class="container top-drawer__inner">
+      <div class="drawer-services-grid">
+        <div>
+          <ul class="drawer-services-list">
+          <li>
+            <a href="../projects/mosty-i-avtodorogi.html" class="drawer-service-link is-active" data-img="../assets/cat-1.png" data-desc="Архитектурно-художественное и наружное освещение мостовых пролётов, опор, вант и дорожных развязок с поставкой и СМР под ключ.">
+              <span class="num">01</span> Мосты и автодороги
+            </a>
+          </li>
+          <li>
+            <a href="../projects/tonneli-asuo.html" class="drawer-service-link" data-img="../assets/stage-d.png" data-desc="Системы зонального и адаптивного управления освещением транспортных тоннелей с учётом ГОСТ Р 58310 и собственным выпуском линейных LED-светильников.">
+              <span class="num">02</span> Тоннели и АСУО
+            </a>
+          </li>
+          <li>
+            <a href="../projects/pamyatniki-okn.html" class="drawer-service-link" data-img="../assets/cat-3.png" data-desc="Деликатное архитектурно-художественное освещение исторических ансамблей и памятников с прохождением согласований в Департаменте культурного наследия.">
+              <span class="num">03</span> Памятники и ОКН
+            </a>
+          </li>
+          <li>
+            <a href="../projects/parki-i-naberezhnye.html" class="drawer-service-link" data-img="../assets/cat-2.png" data-desc="Ландшафтное и прогулочное освещение парков, скверов, зелёных массивов и городских набережных — функционально, комфортно и безопасно.">
+              <span class="num">04</span> Парки и набережные
+            </a>
+          </li>
+          <li>
+            <a href="../projects/fasady-zhk-bc.html" class="drawer-service-link" data-img="../assets/cat-6.png" data-desc="Формирование узнаваемого вечернего облика жилых комплексов, дворов, торговых и бизнес-центров — эстетика, комфорт жителей и рост коммерческой ценности.">
+              <span class="num">05</span> ЖК, дворы и БЦ
+            </a>
+          </li>
+          <li>
+            <a href="../projects/sportivnye-obekty.html" class="drawer-service-link" data-img="../assets/cat-4.png" data-desc="Монументальная архитектурная подсветка фасадов стадионов, спортивных арен и прилегающих территорий со сценарным управлением.">
+              <span class="num">06</span> Спортивные объекты
+            </a>
+          </li>
+          </ul>
+          <div style="margin-top:26px;">
+            <a href="../directions.html" class="editorial-link">Все виды наружного освещения <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="drawer-preview">
+          <img id="drawerPreviewImg" src="../assets/cat-1.png" alt="Превью направления освещения" />
+          <div class="drawer-preview__caption" id="drawerPreviewCaption">
+            Архитектурно-художественное и наружное освещение мостовых пролётов, опор, вант и дорожных развязок с поставкой и СМР под ключ.
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Top Full-Width Drawer: Связаться -->
+  <aside class="top-drawer" id="drawerConnect" aria-label="Связаться с АртРэйс">
+    <div class="container top-drawer__inner">
+      <div class="drawer-connect-grid">
+        <div>
+          <h3 class="display-h2" style="font-size:clamp(28px,3vw,42px);margin-bottom:28px;">Связаться с нами</h3>
+          <div class="contact-block" style="margin-top:0;">
+            <div>
+              <div class="contact-item__label">Телефон</div>
+              <a href="tel:+74955325352" class="contact-item__val">+7 495 532 53 52</a>
+            </div>
+            <div>
+              <div class="contact-item__label">Email</div>
+              <a href="mailto:info@artrays.ru" class="contact-item__val">info@artrays.ru</a>
+            </div>
+            <div>
+              <div class="contact-item__label">Офис и производство</div>
+              <div class="contact-item__val" style="font-size:17px;color:var(--text-2);">Россия, г. Москва, Краснобогатырская д. 44с1, 107076</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="u-form" data-inquiry-form>
+          <div class="u-form__row">
+            <div class="u-field">
+              <label for="dName">Имя*</label>
+              <input id="dName" name="name" type="text" placeholder="Иван" required />
+            </div>
+            <div class="u-field">
+              <label for="dPhone">Номер телефона*</label>
+              <input id="dPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
+            </div>
+          </div>
+          <div class="u-form__row">
+            <div class="u-field">
+              <label for="dEmail">Email</label>
+              <input id="dEmail" name="email" type="email" placeholder="name@company.ru" />
+            </div>
+            <div class="u-field">
+              <label for="dTopic">Тема заявки</label>
+              <select id="dTopic" name="topic">
+                <option value="Заказать проект">Заказать проект</option>
+                <option value="Пригласить в тендер">Пригласить в тендер</option>
+                <option value="Производство и подбор оборудования">Производство и подбор оборудования</option>
+                <option value="Другое">Другое</option>
+              </select>
+            </div>
+          </div>
+          <div class="u-field">
+            <label for="dComment">Комментарий</label>
+            <textarea id="dComment" name="comment" rows="2" placeholder="Опишите объект, стадию проекта или сроки"></textarea>
+          </div>
+          <label class="form__agree">
+            <input type="checkbox" required checked />
+            <span>Я даю согласие на обработку персональных данных согласно <button type="button" data-open-modal="privacy">Политике конфиденциальности</button></span>
+          </label>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <button type="submit" class="wipe-btn wipe-btn--lg">Отправить заявку</button>
+            <button type="button" class="wipe-btn wipe-btn--outline" data-close-drawer>Закрыть</button>
+          </div>
+          <div class="form__status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Drawer -->
+  <nav class="mobile-drawer" id="drawerMobile" aria-label="Мобильное меню">
+    <div class="mobile-drawer__nav">
+      <a href="../index.html" class="mobile-drawer__link">Главная</a>
+      <a href="../directions.html" class="mobile-drawer__link">Виды освещения</a>
+      <a href="../portfolio.html" class="mobile-drawer__link">Портфолио</a>
+      <a href="../stages.html" class="mobile-drawer__link">Этапы работ</a>
+      <a href="../about.html" class="mobile-drawer__link">О нас</a>
+      <a href="../contacts.html" class="mobile-drawer__link">Контакты</a>
+    </div>
+    <div class="mobile-drawer__foot">
+      <div>Россия, г. Москва<br />Краснобогатырская д. 44с1</div>
+      <a href="tel:+74955325352" style="color:#fff;font-size:18px;font-weight:500;">+7 495 532 53 52</a>
+      <a href="mailto:info@artrays.ru" style="color:var(--accent-warm);">info@artrays.ru</a>
+      <a href="../contacts.html" class="wipe-btn wipe-btn--lg">Связаться с нами</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="page-hero page-hero--media">
+      <div class="page-hero__bg">
+        <img src="../assets/cat-1.png" alt="Мосты и автодороги" />
+      </div>
+      <div class="container page-hero__inner">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="../index.html">Главная</a>
+          <span class="breadcrumbs__sep">/</span>
+          <a href="../directions.html">Виды освещения</a>
+          <span class="breadcrumbs__sep">/</span>
+          <span class="breadcrumbs__current">Мосты и автодороги</span>
+        </nav>
+        <span class="kicker">01 / Инфраструктура</span>
+        <h1 class="page-hero__title">Мосты и автодороги</h1>
+        <p class="page-hero__lead">Архитектурно-художественное и наружное освещение мостовых пролётов, опор, вант и дорожных развязок с поставкой и СМР под ключ.</p>
+
+        <div class="page-hero__meta">
+          <div><div class="meta-kv__k">Категория</div><div class="meta-kv__v">Инфраструктура</div></div>
+          <div><div class="meta-kv__k">Профиль</div><div class="meta-kv__v">АХП · Генподряд</div></div>
+          <div><div class="meta-kv__k">Производство</div><div class="meta-kv__v">Москва · Гарантия от 5 лет</div></div>
+          <div style="margin-left:auto;">
+            <button type="button" class="wipe-btn wipe-btn--lg" data-drawer-toggle="connect" data-prefill="Мосты и автодороги">
+              Запросить расчёт объекта →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="detail-grid">
+          <aside class="detail-sidebar">
+            <div class="detail-box">
+              <h4>Параметры решения</h4>
+              <ul class="detail-specs">
+                <li><span>Направление</span><span>Мосты и автодороги</span></li>
+                <li><span>Формат участия</span><span>Под ключ / АХП-соисполнитель</span></li>
+                <li><span>Управление</span><span>Статика / DMX / АСУО</span></li>
+                <li><span>Документация</span><span>16 разделов РД и ПД</span></li>
+                <li><span>Производство</span><span>Собственное (Москва)</span></li>
+                <li><span>Гарантия</span><span>От 5 лет от завода</span></li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h4>Нужен расчёт или ТЗ?</h4>
+              <p style="font-size:14px;color:var(--text-3);margin:0 0 18px;">
+                Передайте исходные чертежи или пригласите АртРэйс в тендер — подготовим технико-коммерческую оценку.
+              </p>
+              <button type="button" class="wipe-btn" style="width:100%;" data-drawer-toggle="connect" data-prefill="Мосты и автодороги">
+                Обсудить объект
+              </button>
+            </div>
+          </aside>
+
+          <div class="detail-content">
+            <h2>Инженерный подход АртРэйс</h2>
+            <p>Мостовое сооружение — сложная инженерная конструкция с высокими ветровыми, вибрационными и климатическими нагрузками. Мы проектируем архитектурно-художественную подсветку мостов и автодорог, разрабатываем индивидуальные узлы крепления и выпускаем оборудование на собственном производстве в Москве.</p>
+            <p>Работаем напрямую с заказчиками и в роли профильного АХП-соисполнителя у дорожных генподрядчиков — сопровождаем объект от расчётов и визуализации до пусконаладки и подписания актов КС.</p>
+
+            <div class="detail-gallery">
+              <img src="../assets/cat-1.png" alt="Мосты и автодороги — вид 1" loading="lazy" />
+              <img src="../assets/hero-city.png" alt="Мосты и автодороги — вид 2" loading="lazy" />
+            </div>
+
+            <h2>Состав работ по направлению</h2>
+            <div class="accordion" style="margin-bottom:36px;">
+              <div class="acc-item is-open">
+                <button type="button" class="acc-item__trigger" aria-expanded="true">
+                  <span>01 · Светотехнический расчёт и 3D-визуализация</span>
+                  <span class="acc-item__icon"></span>
+                </button>
+                <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Моделируем вечерний облик пролётов, опор и прибрежного отражения в нескольких ракурсах с оформлением презентационного альбома.</div></div></div>
+              </div>
+              <div class="acc-item">
+                <button type="button" class="acc-item__trigger" aria-expanded="false">
+                  <span>02 · Конструкторские узлы крепления и защита от вибраций</span>
+                  <span class="acc-item__icon"></span>
+                </button>
+                <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Инженеры завода подтверждают проектные решения и адаптируют кронштейны и корпуса под металлоконструкции, бетон и суровый климат.</div></div></div>
+              </div>
+              <div class="acc-item">
+                <button type="button" class="acc-item__trigger" aria-expanded="false">
+                  <span>03 · Электротехническая часть и системы управления</span>
+                  <span class="acc-item__icon"></span>
+                </button>
+                <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">План трасс кабельных линий, однолинейные схемы, компоновка щитов, структурная схема освещения, схема управления и кабельный журнал.</div></div></div>
+              </div>
+              <div class="acc-item">
+                <button type="button" class="acc-item__trigger" aria-expanded="false">
+                  <span>04 · Поставка, СМР, ПНР и сдача заказчику</span>
+                  <span class="acc-item__icon"></span>
+                </button>
+                <div class="acc-item__panel"><div class="acc-item__content"><div class="acc-item__inner">Производим оборудование в срок, выполняем монтаж, юстировку оптики и устраняем замечания до полного подписания КС.</div></div></div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <a href="../stages.html" class="editorial-link">Смотреть все 5 этапов и 16 разделов РД <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-top:1px solid var(--line);">
+      <div class="container">
+        <div class="section__head" style="margin-bottom:36px;">
+          <div>
+            <span class="kicker">Другие направления</span>
+            <h2 class="display-h2">Смотрите также</h2>
+          </div>
+          <div><a href="../directions.html" class="editorial-link">Все виды освещения <span>→</span></a></div>
+        </div>
+        <div class="related-strip">
+          <a href="tonneli-asuo.html" class="catalog-card" data-cursor="Открыть →">
+            <div class="catalog-card__media">
+              <img src="../assets/stage-d.png" alt="Транспортные тоннели и адаптивное АСУО" loading="lazy" />
+              <span class="catalog-card__badge">02 · Инфраструктура</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h3 class="catalog-card__title" style="font-size:20px;">Тоннели и АСУО</h3>
+              </div>
+              <div class="catalog-card__foot">
+                <span>ГОСТ Р 58310</span>
+                <span>→</span>
+              </div>
+            </div>
+          </a>
+          <a href="pamyatniki-okn.html" class="catalog-card" data-cursor="Открыть →">
+            <div class="catalog-card__media">
+              <img src="../assets/cat-3.png" alt="Памятники и объекты культурного наследия" loading="lazy" />
+              <span class="catalog-card__badge">03 · Наследие</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h3 class="catalog-card__title" style="font-size:20px;">Памятники и ОКН</h3>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Согласование в ДКН</span>
+                <span>→</span>
+              </div>
+            </div>
+          </a>
+          <a href="parki-i-naberezhnye.html" class="catalog-card" data-cursor="Открыть →">
+            <div class="catalog-card__media">
+              <img src="../assets/cat-2.png" alt="Парки и набережные" loading="lazy" />
+              <span class="catalog-card__badge">04 · Общественная среда</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h3 class="catalog-card__title" style="font-size:20px;">Парки и набережные</h3>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Ландшафтный свет</span>
+                <span>→</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-top:1px solid var(--line);">
+      <div class="container">
+        <div class="feedback-grid">
+          <div>
+            <span class="kicker">Связаться с бюро</span>
+            <h2 class="display-h2">Запросить расчёт: Мосты и автодороги</h2>
+            <p class="section__desc" style="margin-top:18px;">Инженеры АртРэйс изучат исходные данные по вашему объекту и подготовят решение.</p>
+            <div class="contact-block">
+              <div>
+                <div class="contact-item__label">Телефон</div>
+                <a href="tel:+74955325352" class="contact-item__val">+7 495 532 53 52</a>
+              </div>
+              <div>
+                <div class="contact-item__label">Почта</div>
+                <a href="mailto:info@artrays.ru" class="contact-item__val">info@artrays.ru</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="u-form" data-inquiry-form>
+            <div class="u-form__row">
+              <div class="u-field">
+                <label for="fName">Имя*</label>
+                <input id="fName" name="name" type="text" placeholder="Иван" required />
+              </div>
+              <div class="u-field">
+                <label for="fPhone">Номер телефона*</label>
+                <input id="fPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
+              </div>
+            </div>
+            <div class="u-form__row">
+              <div class="u-field">
+                <label for="fEmail">Email</label>
+                <input id="fEmail" name="email" type="email" placeholder="name@company.ru" />
+              </div>
+              <div class="u-field">
+                <label for="fTopic">Тема заявки</label>
+                <select id="fTopic" name="topic">
+                  <option value="Заказать проект">Заказать проект</option>
+                  <option value="Пригласить в тендер">Пригласить в тендер</option>
+                  <option value="Производство и подбор оборудования">Производство и подбор оборудования</option>
+                  <option value="Другое">Другое</option>
+                </select>
+              </div>
+            </div>
+            <div class="u-field">
+              <label for="fComment">Комментарий</label>
+              <textarea id="fComment" name="comment" placeholder="Тип объекта, город, стадия проекта или сроки"></textarea>
+            </div>
+            <label class="file-drop">
+              <span class="file-drop__name">Прикрепить файл (ТЗ, проект, чертежи)</span>
+              <span style="color:var(--accent-warm);font-weight:500;">Выбрать</span>
+              <input type="file" name="attachment" />
+            </label>
+            <label class="form__agree">
+              <input type="checkbox" required checked />
+              <span>Я даю согласие на обработку персональных данных в соответствии с <button type="button" data-open-modal="privacy">Политикой конфиденциальности</button></span>
+            </label>
+            <div>
+              <button type="submit" class="wipe-btn wipe-btn--lg">Отправить заявку →</button>
+            </div>
+            <div class="form__status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- Studio Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="../index.html" class="brand-logo" aria-label="ART RAYS">
+            <img src="../assets/logo-artrays.svg" alt="ART RAYS" width="144" height="33" />
+          </a>
+          <p>
+            ООО «АПБ «Арт Рэйс» — архитектурно-художественное освещение полного цикла
+            и собственное производство оборудования в Москве.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Виды освещения</h4>
+          <ul class="footer__list">
+            <li><a href="../projects/mosty-i-avtodorogi.html">Мосты и автодороги</a></li>
+            <li><a href="../projects/tonneli-asuo.html">Тоннели и АСУО</a></li>
+            <li><a href="../projects/pamyatniki-okn.html">Памятники и ОКН</a></li>
+            <li><a href="../projects/parki-i-naberezhnye.html">Парки и набережные</a></li>
+            <li><a href="../projects/fasady-zhk-bc.html">ЖК, дворы и БЦ</a></li>
+            <li><a href="../projects/sportivnye-obekty.html">Спортивные объекты</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Компания</h4>
+          <ul class="footer__list">
+            <li><a href="../directions.html">Виды освещения</a></li>
+            <li><a href="../portfolio.html">Портфолио</a></li>
+            <li><a href="../stages.html">Этапы работ</a></li>
+            <li><a href="../about.html">О компании</a></li>
+            <li><a href="../contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Контакты и реквизиты</h4>
+          <div style="font-size:14px;color:var(--text-3);line-height:1.7;">
+            <div><a href="tel:+74955325352" style="color:#fff;font-size:18px;font-weight:400;">+7 495 532 53 52</a></div>
+            <div><a href="mailto:info@artrays.ru" style="color:var(--accent-warm);">info@artrays.ru</a></div>
+            <div style="margin-top:10px;">Россия, г. Москва, Краснобогатырская д. 44с1, 107076</div>
+            <div style="margin-top:10px;color:var(--text-4);">ИНН 9718229925<br />ОГРН 1237700471227</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div>© ООО «АПБ «Арт Рэйс» (Art Rays)</div>
+        <div class="footer__legal">
+          <button type="button" data-open-modal="privacy">Политика конфиденциальности</button>
+          <button type="button" data-open-modal="terms">Пользовательское соглашение</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Modal: Privacy Policy -->
+  <div class="modal" id="modalPrivacy" role="dialog" aria-modal="true" aria-labelledby="modalPrivacyTitle">
+    <div class="modal__dialog">
+      <div class="modal__head">
+        <h3 id="modalPrivacyTitle">Политика конфиденциальности</h3>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal__body">
+        <h4>1. Общие положения</h4>
+        <p>Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению их безопасности, предпринимаемые ООО «АПБ «Арт Рэйс» (далее — Оператор).</p>
+        <p>Политика применяется ко всей информации, которую Оператор может получить о посетителях веб-сайта https://artrays.ru.</p>
+        <h4>2. Цели обработки</h4>
+        <p>Обработка персональных данных (имя, телефон, email, текст заявки) осуществляется исключительно для связи с пользователем, подготовки расчётов и коммерческих предложений.</p>
+        <h4>3. Защита данных и контакты</h4>
+        <p>Оператор не передаёт персональные данные третьим лицам без согласия субъекта, за исключением случаев, предусмотренных законодательством РФ. Вопросы направляйте на <a href="mailto:info@artrays.ru" style="color:var(--accent-warm);">info@artrays.ru</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Modal: Terms of Use -->
+  <div class="modal" id="modalTerms" role="dialog" aria-modal="true" aria-labelledby="modalTermsTitle">
+    <div class="modal__dialog">
+      <div class="modal__head">
+        <h3 id="modalTermsTitle">Пользовательское соглашение</h3>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal__body">
+        <p>Настоящее Пользовательское соглашение регулирует отношения между ООО «АПБ «Арт Рэйс» (Art Rays) и пользователем сайта. Сайт не является средством массовой информации. Используя сайт, вы соглашаетесь с условиями данного соглашения.</p>
+        <h4>Права и обязанности сторон</h4>
+        <p>Пользователь вправе получать информацию на сайте и использовать её в личных некоммерческих целях, обязуясь не нарушать работоспособность ресурса. Администрация вправе обновлять содержание сайта и условия соглашения.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>
