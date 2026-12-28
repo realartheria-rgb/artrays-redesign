@@ -654,35 +654,41 @@
       }
     };
 
-    // Stamp an expressive flat hog-bristle brush stroke onto the reveal mask
+    // Stamp an expressive palette-knife & hog-bristle stroke onto the reveal mask
     const stampBrushMask = (x, y, angle, speed) => {
-      const len = clamp(52 + speed * 1.1 + Math.random() * 28, 50, 114);
-      const thick = clamp(28 + Math.random() * 20 - speed * 0.05, 24, 48);
-      const jitterAngle = angle + (Math.random() - 0.5) * 0.2;
+      const len = clamp(58 + speed * 1.15 + Math.random() * 32, 54, 128);
+      const thick = clamp(30 + Math.random() * 22 - speed * 0.04, 26, 54);
+      const jitterAngle = angle + (Math.random() - 0.5) * 0.24;
 
       mctx.save();
       mctx.translate(x, y);
       mctx.rotate(jitterAngle);
 
-      // Dense flat-brush core
-      mctx.fillStyle = 'rgba(255,255,255,0.92)';
+      // Broad angular palette-knife paint slab core (matching impasto oil reference)
+      mctx.fillStyle = 'rgba(255,255,255,0.95)';
       mctx.beginPath();
-      mctx.ellipse(0, 0, len * 0.44, thick * 0.4, 0, 0, Math.PI * 2);
+      const hw = len * 0.45;
+      const hh = thick * 0.4;
+      mctx.moveTo(-hw, -hh * (0.75 + Math.random() * 0.4));
+      mctx.lineTo(hw * (0.85 + Math.random() * 0.2), -hh * (0.8 + Math.random() * 0.35));
+      mctx.lineTo(hw, hh * (0.75 + Math.random() * 0.4));
+      mctx.lineTo(-hw * (0.85 + Math.random() * 0.2), hh * (0.8 + Math.random() * 0.35));
+      mctx.closePath();
       mctx.fill();
 
-      // 12 distinct hog-bristle filaments giving ragged painterly edges
+      // 12 coarse hog-bristle filaments trailing organically beyond the knife slab
       const bristles = 12;
       for (let i = 0; i < bristles; i++) {
         const f = i / (bristles - 1) - 0.5;
-        const oy = f * thick * 0.96;
-        const x0 = -len * (0.46 + Math.random() * 0.2);
-        const x1 = len * (0.46 + Math.random() * 0.2);
-        mctx.strokeStyle = `rgba(255,255,255,${(0.65 + Math.random() * 0.35).toFixed(2)})`;
-        mctx.lineWidth = 2.2 + Math.random() * 3.4;
-        mctx.lineCap = 'round';
+        const oy = f * thick * 1.02;
+        const x0 = -len * (0.48 + Math.random() * 0.22);
+        const x1 = len * (0.48 + Math.random() * 0.22);
+        mctx.strokeStyle = `rgba(255,255,255,${(0.68 + Math.random() * 0.32).toFixed(2)})`;
+        mctx.lineWidth = 2.4 + Math.random() * 3.6;
+        mctx.lineCap = 'butt';
         mctx.beginPath();
-        mctx.moveTo(x0, oy + (Math.random() - 0.5) * 2.4);
-        mctx.quadraticCurveTo(0, oy + (Math.random() - 0.5) * 4.5, x1, oy + (Math.random() - 0.5) * 2.4);
+        mctx.moveTo(x0, oy + (Math.random() - 0.5) * 2.2);
+        mctx.quadraticCurveTo(0, oy + (Math.random() - 0.5) * 4.2, x1, oy + (Math.random() - 0.5) * 2.2);
         mctx.stroke();
       }
 
