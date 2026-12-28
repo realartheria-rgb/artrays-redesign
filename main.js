@@ -529,20 +529,17 @@
   }
 
   /* ------------------------------------------------------------------------
-     4I-0. Interactive Oil-Painting Brushstroke Canvas on Hero Photo
+     4I-0. Interactive Oil-Painting Brushstroke Reveal (exact oil rendition)
      ------------------------------------------------------------------------ */
   const heroOilCanvas = document.getElementById('heroOilCanvas');
-  const heroPaintSource = document.getElementById('heroPaintSource');
+  const heroOilSource = document.getElementById('heroOilSource');
   const heroOilReset = document.getElementById('heroOilReset');
   const heroSectionForPaint = document.getElementById('begin');
 
-  if (heroOilCanvas && heroPaintSource && heroSectionForPaint && !reducedMotion) {
+  if (heroOilCanvas && heroOilSource && heroSectionForPaint && !reducedMotion) {
     const octx = heroOilCanvas.getContext('2d');
-    const sampleCanvas = document.createElement('canvas');
-    const sctx = sampleCanvas.getContext('2d', { willReadFrequently: true });
-    let samplePixels = null;
-    let sw = 0;
-    let sh = 0;
+    const maskCanvas = document.createElement('canvas');
+    const mctx = maskCanvas.getContext('2d');
     let cw = 0;
     let ch = 0;
     let lastPx = null;
@@ -550,24 +547,18 @@
     let lastAngle = -0.35;
     let strokeCount = 0;
     let resetShown = false;
+    let needsComposite = false;
+    let rafId = null;
 
     const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 
-    // Draw source image using exact CSS object-fit: cover; object-position: center 52%
-    const rebuildSampleBuffer = () => {
-      const natW = heroPaintSource.naturalWidth;
-      const natH = heroPaintSource.naturalHeight;
-      if (!natW || !natH || !cw || !ch) return;
-
-      // Sample buffer at half resolution for fast lookups
-      const scaleDown = Math.min(1, 900 / cw);
-      sw = Math.max(1, Math.round(cw * scaleDown));
-      sh = Math.max(1, Math.round(ch * scaleDown));
-      sampleCanvas.width = sw;
-      sampleCanvas.height = sh;
-
+    // Draw oil image with exact CSS object-fit: cover; object-position: center 52%
+    const drawOilCover = (ctx, targetW, targetH) => {
+      const natW = heroOilSource.naturalWidth;
+      const natH = heroOilSource.naturalHeight;
+      if (!natW || !natH) return false;
       const imgRatio = natW / natH;
-      const boxRatio = sw / sh;
+      const boxRatio = targetW / targetH;
       let sx = 0, sy = 0, sWidth = natW, sHeight = natH;
       if (imgRatio > boxRatio) {
         sWidth = natH * boxRatio;
@@ -576,12 +567,28 @@
         sHeight = natW / boxRatio;
         sy = (natH - sHeight) * 0.52;
       }
-      sctx.drawImage(heroPaintSource, sx, sy, sWidth, sHeight, 0, 0, sw, sh);
-      try {
-        samplePixels = sctx.getImageData(0, 0, sw, sh).data;
-      } catch (err) {
-        // Fallback when opened over file:// where canvas may be tainted
-        samplePixels = null;
+      ctx.drawImage(heroOilSource, sx, sy, sWidth, sHeight, 0, 0, targetW, targetH);
+      return true;
+    };
+
+    const compositeOil = () => {
+      rafId = null;
+      if (!needsComposite || !cw || !ch) return;
+      needsComposite = false;
+      if (!heroOilSource.complete || !heroOilSource.naturalWidth) return;
+
+      octx.globalCompositeOperation = 'source-over';
+      octx.clearRect(0, 0, cw, ch);
+      octx.drawImage(maskCanvas, 0, 0);
+      octx.globalCompositeOperation = 'source-in';
+      drawOilCover(octx, cw, ch);
+      octx.globalCompositeOperation = 'source-over';
+    };
+
+    const scheduleComposite = () => {
+      needsComposite = true;
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(compositeOil);
       }
     };
 
@@ -591,117 +598,62 @@
       const nh = Math.max(1, Math.floor(rect.height));
       if (nw === cw && nh === ch) return;
 
-      // Preserve existing painted strokes on resize
-      let snapshot = null;
+      let prevMask = null;
       if (cw > 0 && ch > 0 && strokeCount > 0) {
-        snapshot = document.createElement('canvas');
-        snapshot.width = cw;
-        snapshot.height = ch;
-        snapshot.getContext('2d').drawImage(heroOilCanvas, 0, 0);
+        prevMask = document.createElement('canvas');
+        prevMask.width = cw;
+        prevMask.height = ch;
+        prevMask.getContext('2d').drawImage(maskCanvas, 0, 0);
       }
 
-      cw = heroOilCanvas.width = nw;
-      ch = heroOilCanvas.height = nh;
-      if (snapshot) {
-        octx.drawImage(snapshot, 0, 0, nw, nh);
+      cw = heroOilCanvas.width = maskCanvas.width = nw;
+      ch = heroOilCanvas.height = maskCanvas.height = nh;
+      if (prevMask) {
+        mctx.drawImage(prevMask, 0, 0, nw, nh);
+        scheduleComposite();
       }
-      rebuildSampleBuffer();
     };
 
-    const sampleColor = (x, y) => {
-      if (samplePixels && sw > 0 && sh > 0) {
-        const ix = clamp(Math.floor((x / cw) * sw), 0, sw - 1);
-        const iy = clamp(Math.floor((y / ch) * sh), 0, sh - 1);
-        const idx = (iy * sw + ix) * 4;
-        const r = samplePixels[idx];
-        const g = samplePixels[idx + 1];
-        const b = samplePixels[idx + 2];
-        // Slight oil-pigment richness & warmth boost
-        const avg = (r + g + b) / 3;
-        const sat = 1.38;
-        return [
-          clamp(Math.round(avg + (r - avg) * sat + 10), 0, 255),
-          clamp(Math.round(avg + (g - avg) * sat + 4), 0, 255),
-          clamp(Math.round(avg + (b - avg) * sat - 4), 0, 255)
-        ];
-      }
-      // Graceful warm architectural palette fallback
-      const t = clamp(y / Math.max(1, ch), 0, 1);
-      return [
-        Math.round(160 - t * 90 + (Math.random() - 0.5) * 35),
-        Math.round(98 - t * 58 + (Math.random() - 0.5) * 24),
-        Math.round(52 - t * 30 + (Math.random() - 0.5) * 18)
-      ];
-    };
+    // Stamp an organic flat hog-bristle brush mark onto the reveal mask
+    const stampBrushMask = (x, y, angle, speed) => {
+      const len = clamp(42 + speed * 0.9 + Math.random() * 26, 40, 96);
+      const thick = clamp(24 + Math.random() * 18 - speed * 0.06, 20, 42);
+      const jitterAngle = angle + (Math.random() - 0.5) * 0.22;
 
-    // Draw one rich multi-bristle impasto oil brushstroke along movement vector
-    const paintStroke = (x, y, angle, speed) => {
-      const len = clamp(24 + speed * 0.9 + Math.random() * 20, 24, 68);
-      const thick = clamp(16 + Math.random() * 14 - speed * 0.08, 13, 30);
-      const jitterAngle = angle + (Math.random() - 0.5) * 0.24;
+      mctx.save();
+      mctx.translate(x, y);
+      mctx.rotate(jitterAngle);
 
-      const [r, g, b] = sampleColor(x, y);
-      // Slight painterly pigment shift per dab
-      const shift = (Math.random() - 0.5) * 24;
-      const br = clamp(Math.round(r + shift), 0, 255);
-      const bg = clamp(Math.round(g + shift * 0.72), 0, 255);
-      const bb = clamp(Math.round(b + shift * 0.45), 0, 255);
+      // Soft-edged solid bristle body
+      mctx.fillStyle = 'rgba(255,255,255,0.88)';
+      mctx.beginPath();
+      mctx.ellipse(0, 0, len * 0.46, thick * 0.42, 0, 0, Math.PI * 2);
+      mctx.fill();
 
-      octx.save();
-      octx.translate(x, y);
-      octx.rotate(jitterAngle);
-
-      // 1) Deep impasto edge shadow (paint thickness relief)
-      octx.fillStyle = `rgba(${Math.max(0, br - 36)},${Math.max(0, bg - 30)},${Math.max(0, bb - 24)},0.34)`;
-      octx.beginPath();
-      octx.ellipse(1.5, 2.5, len * 0.52, thick * 0.5, 0, 0, Math.PI * 2);
-      octx.fill();
-
-      // 2) Thick opaque oil paint body
-      octx.fillStyle = `rgba(${br},${bg},${bb},0.78)`;
-      octx.beginPath();
-      octx.ellipse(0, 0, len * 0.5, thick * 0.46, 0, 0, Math.PI * 2);
-      octx.fill();
-
-      // 3) Hog-bristle ridges pulled along the stroke
-      const bristles = 6;
+      // Parallel bristle tracks extending organically beyond the core
+      const bristles = 8;
       for (let i = 0; i < bristles; i++) {
         const f = i / (bristles - 1) - 0.5;
-        const oy = f * thick * 0.82;
-        const delta = (i % 2 === 0 ? 1 : -1) * (14 + Math.random() * 18);
-        const tr = clamp(Math.round(br + delta), 0, 255);
-        const tg = clamp(Math.round(bg + delta * 0.85), 0, 255);
-        const tb = clamp(Math.round(bb + delta * 0.65), 0, 255);
-        octx.strokeStyle = `rgba(${tr},${tg},${tb},${(0.45 + Math.random() * 0.35).toFixed(2)})`;
-        octx.lineWidth = 1.6 + Math.random() * 2.2;
-        octx.lineCap = 'round';
-        octx.beginPath();
-        const x0 = -len * (0.44 + Math.random() * 0.08);
-        const x1 = len * (0.44 + Math.random() * 0.1);
-        octx.moveTo(x0, oy + (Math.random() - 0.5) * 1.4);
-        octx.quadraticCurveTo(0, oy + (Math.random() - 0.5) * 3.2, x1, oy + (Math.random() - 0.5) * 1.6);
-        octx.stroke();
+        const oy = f * thick * 0.9;
+        const x0 = -len * (0.48 + Math.random() * 0.14);
+        const x1 = len * (0.48 + Math.random() * 0.14);
+        mctx.strokeStyle = `rgba(255,255,255,${(0.55 + Math.random() * 0.45).toFixed(2)})`;
+        mctx.lineWidth = 2.6 + Math.random() * 3.4;
+        mctx.lineCap = 'round';
+        mctx.beginPath();
+        mctx.moveTo(x0, oy + (Math.random() - 0.5) * 2.2);
+        mctx.quadraticCurveTo(0, oy + (Math.random() - 0.5) * 4.0, x1, oy + (Math.random() - 0.5) * 2.2);
+        mctx.stroke();
       }
 
-      // 4) Glossy wet-oil specular ridge highlight
-      const hr = clamp(br + 48, 0, 255);
-      const hg = clamp(bg + 38, 0, 255);
-      const hb = clamp(bb + 26, 0, 255);
-      octx.strokeStyle = `rgba(${hr},${hg},${hb},0.32)`;
-      octx.lineWidth = 1.4;
-      octx.lineCap = 'round';
-      octx.beginPath();
-      octx.moveTo(-len * 0.32, -thick * 0.24);
-      octx.quadraticCurveTo(0, -thick * 0.32, len * 0.28, -thick * 0.18);
-      octx.stroke();
-
-      octx.restore();
+      mctx.restore();
 
       strokeCount += 1;
-      if (!resetShown && strokeCount >= 12 && heroOilReset) {
+      if (!resetShown && strokeCount >= 10 && heroOilReset) {
         resetShown = true;
         heroOilReset.classList.add('is-visible');
       }
+      scheduleComposite();
     };
 
     const handlePaintMove = (clientX, clientY) => {
@@ -709,12 +661,12 @@
       const rect = heroOilCanvas.getBoundingClientRect();
       const x = ((clientX - rect.left) / Math.max(1, rect.width)) * cw;
       const y = ((clientY - rect.top) / Math.max(1, rect.height)) * ch;
-      if (x < -40 || x > cw + 40 || y < -40 || y > ch + 40) return;
+      if (x < -60 || x > cw + 60 || y < -60 || y > ch + 60) return;
 
       if (lastPx === null || lastPy === null) {
         lastPx = x;
         lastPy = y;
-        paintStroke(x, y, lastAngle, 8);
+        stampBrushMask(x, y, lastAngle, 10);
         return;
       }
 
@@ -726,22 +678,12 @@
       const angle = Math.atan2(dy, dx);
       lastAngle = angle;
 
-      // Interpolate along fast cursor sweeps so strokes remain seamless and lush
-      const steps = Math.min(8, Math.max(1, Math.floor(dist / 12)));
+      const steps = Math.min(8, Math.max(1, Math.floor(dist / 14)));
       for (let s = 1; s <= steps; s++) {
         const t = s / steps;
-        const ix = lastPx + dx * t + (Math.random() - 0.5) * 6;
-        const iy = lastPy + dy * t + (Math.random() - 0.5) * 6;
-        paintStroke(ix, iy, angle, dist);
-        // Subtle companion dab offset for fuller canvas coverage
-        if (Math.random() < 0.55) {
-          paintStroke(
-            ix + (Math.random() - 0.5) * 26,
-            iy + (Math.random() - 0.5) * 26,
-            angle + (Math.random() - 0.5) * 0.32,
-            dist * 0.7
-          );
-        }
+        const ix = lastPx + dx * t + (Math.random() - 0.5) * 5;
+        const iy = lastPy + dy * t + (Math.random() - 0.5) * 5;
+        stampBrushMask(ix, iy, angle, dist);
       }
 
       lastPx = x;
@@ -760,6 +702,7 @@
     if (heroOilReset) {
       heroOilReset.addEventListener('click', (e) => {
         e.stopPropagation();
+        mctx.clearRect(0, 0, cw, ch);
         octx.clearRect(0, 0, cw, ch);
         strokeCount = 0;
         resetShown = false;
@@ -769,10 +712,13 @@
       });
     }
 
-    if (heroPaintSource.complete) {
+    if (heroOilSource.complete && heroOilSource.naturalWidth) {
       resizeOil();
     } else {
-      heroPaintSource.addEventListener('load', resizeOil, { once: true });
+      heroOilSource.addEventListener('load', () => {
+        resizeOil();
+        if (strokeCount > 0) scheduleComposite();
+      }, { once: true });
       resizeOil();
     }
     window.addEventListener('resize', resizeOil, { passive: true });
