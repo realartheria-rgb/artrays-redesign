@@ -622,13 +622,72 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   z-index: 0;
 }
 
-.hero-clean__media img {
+.hero-clean__paint-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.hero-clean__paint-layer img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 52%;
   filter: brightness(0.62) contrast(1.06);
-  will-change: transform;
+  display: block;
+}
+
+.hero-oil-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  filter: brightness(0.76) contrast(1.08);
+}
+
+.hero-oil-reset {
+  position: absolute;
+  top: calc(var(--header-h) + 20px);
+  right: var(--pad);
+  z-index: 4;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 16, 16, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.84);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.hero-oil-reset.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hero-oil-reset:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.hero-clean {
+  cursor: crosshair;
+}
+
+.hero-clean a,
+.hero-clean button {
+  cursor: pointer;
 }
 
 .hero-light-canvas {

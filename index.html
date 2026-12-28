@@ -296,13 +296,20 @@
 
   <main>
 
-    <!-- HERO: Clean Architectural Full-Bleed Arrival + Interactive Light Canvas -->
+    <!-- HERO: Clean Architectural Full-Bleed Arrival + Interactive Oil-Painting Canvas -->
     <section class="hero-clean" id="begin">
       <div class="hero-clean__media" aria-hidden="true">
-        <img src="assets/epoch-palace.png" alt="" />
+        <div class="hero-clean__paint-layer" id="heroPaintLayer">
+          <img id="heroPaintSource" src="assets/epoch-palace.png" alt="" />
+          <canvas class="hero-oil-canvas" id="heroOilCanvas"></canvas>
+        </div>
         <canvas class="hero-light-canvas" id="heroLightCanvas"></canvas>
         <div class="hero-clean__scrim"></div>
       </div>
+
+      <button type="button" class="hero-oil-reset" id="heroOilReset" aria-label="Очистить мазки и вернуть исходное фото">
+        Очистить холст
+      </button>
 
       <div class="container hero-clean__inner">
         <div class="hero-arrival__eyebrow once-in">Шедевры эпохи освещения · Москва</div>
