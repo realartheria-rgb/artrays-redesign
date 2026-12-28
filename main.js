@@ -540,6 +540,8 @@
     const octx = heroOilCanvas.getContext('2d');
     const maskCanvas = document.createElement('canvas');
     const mctx = maskCanvas.getContext('2d');
+    const reliefCanvas = document.createElement('canvas');
+    const rctx = reliefCanvas.getContext('2d');
     let cw = 0;
     let ch = 0;
     let lastPx = null;
@@ -582,6 +584,9 @@
       octx.drawImage(maskCanvas, 0, 0);
       octx.globalCompositeOperation = 'source-in';
       drawOilCover(octx, cw, ch);
+      // Overlay directional wet-impasto bristle relief & specular sheen
+      octx.globalCompositeOperation = 'source-atop';
+      octx.drawImage(reliefCanvas, 0, 0);
       octx.globalCompositeOperation = 'source-over';
     };
 
@@ -599,17 +604,23 @@
       if (nw === cw && nh === ch) return;
 
       let prevMask = null;
+      let prevRelief = null;
       if (cw > 0 && ch > 0 && strokeCount > 0) {
         prevMask = document.createElement('canvas');
         prevMask.width = cw;
         prevMask.height = ch;
         prevMask.getContext('2d').drawImage(maskCanvas, 0, 0);
+        prevRelief = document.createElement('canvas');
+        prevRelief.width = cw;
+        prevRelief.height = ch;
+        prevRelief.getContext('2d').drawImage(reliefCanvas, 0, 0);
       }
 
-      cw = heroOilCanvas.width = maskCanvas.width = nw;
-      ch = heroOilCanvas.height = maskCanvas.height = nh;
+      cw = heroOilCanvas.width = maskCanvas.width = reliefCanvas.width = nw;
+      ch = heroOilCanvas.height = maskCanvas.height = reliefCanvas.height = nh;
       if (prevMask) {
         mctx.drawImage(prevMask, 0, 0, nw, nh);
+        rctx.drawImage(prevRelief, 0, 0, nw, nh);
         scheduleComposite();
       }
     };
@@ -647,6 +658,37 @@
       }
 
       mctx.restore();
+
+      // Stamp matching directional 3D impasto relief (warm specular ridge + umber groove)
+      rctx.save();
+      rctx.translate(x, y);
+      rctx.rotate(jitterAngle);
+      const rBristles = 6;
+      for (let i = 0; i < rBristles; i++) {
+        const f = i / (rBristles - 1) - 0.5;
+        const oy = f * thick * 0.84;
+        const x0 = -len * (0.44 + Math.random() * 0.1);
+        const x1 = len * (0.44 + Math.random() * 0.1);
+        const curve = (Math.random() - 0.5) * 3.6;
+
+        // Dark carved bristle valley
+        rctx.strokeStyle = 'rgba(0,0,0,0.22)';
+        rctx.lineWidth = 2.0 + Math.random() * 1.6;
+        rctx.lineCap = 'round';
+        rctx.beginPath();
+        rctx.moveTo(x0, oy + 1.4);
+        rctx.quadraticCurveTo(0, oy + curve + 1.4, x1, oy + 1.4);
+        rctx.stroke();
+
+        // Warm glossy wet-paint ridge highlight
+        rctx.strokeStyle = 'rgba(255,215,155,0.20)';
+        rctx.lineWidth = 1.2 + Math.random() * 1.0;
+        rctx.beginPath();
+        rctx.moveTo(x0 + 2, oy - 0.9);
+        rctx.quadraticCurveTo(0, oy + curve - 0.9, x1 - 2, oy - 0.9);
+        rctx.stroke();
+      }
+      rctx.restore();
 
       strokeCount += 1;
       if (!resetShown && strokeCount >= 10 && heroOilReset) {
@@ -703,6 +745,7 @@
       heroOilReset.addEventListener('click', (e) => {
         e.stopPropagation();
         mctx.clearRect(0, 0, cw, ch);
+        rctx.clearRect(0, 0, cw, ch);
         octx.clearRect(0, 0, cw, ch);
         strokeCount = 0;
         resetShown = false;

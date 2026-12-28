@@ -646,7 +646,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   height: 100%;
   display: block;
   pointer-events: none;
-  filter: brightness(0.64) contrast(1.06);
+  filter: brightness(0.76) contrast(1.12) saturate(1.12) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
 }
 
 .hero-oil-reset {
