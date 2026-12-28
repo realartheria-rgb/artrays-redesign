@@ -9,9 +9,8 @@
   <meta property="og:description" content="5 этапов реализации проектов архитектурного освещения в АртРэйс: концепция, согласование в ДКН, 16 разделов документации, поставка, монтаж и поддержка." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <noscript><style>.burger,[data-drawer-toggle],.filter-bar,.cursor-badge,.page-curtain,.dir-float-preview,.scroll-progress{display:none!important}</style></noscript>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -125,7 +124,7 @@
     <div class="container top-drawer__inner">
       <div class="drawer-connect-grid">
         <div>
-          <h3 class="display-h2" style="font-size:clamp(28px,3vw,42px);margin-bottom:28px;">Связаться с нами</h3>
+          <div class="display-h2" style="font-size:clamp(28px,3vw,42px);margin-bottom:28px;">Связаться с нами</div>
           <div class="contact-block" style="margin-top:0;">
             <div>
               <div class="contact-item__label">Телефон</div>
@@ -142,21 +141,22 @@
           </div>
         </div>
 
-        <form class="u-form" data-inquiry-form>
+        <form class="u-form" data-inquiry-form method="post" action="https://formsubmit.co/info@artrays.ru" enctype="multipart/form-data">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;border:0;padding:0;margin:0;" />
           <div class="u-form__row">
             <div class="u-field">
               <label for="dName">Имя*</label>
-              <input id="dName" name="name" type="text" placeholder="Иван" required />
+              <input id="dName" name="name" type="text" autocomplete="name" placeholder="Иван" required />
             </div>
             <div class="u-field">
               <label for="dPhone">Номер телефона*</label>
-              <input id="dPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
+              <input id="dPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required />
             </div>
           </div>
           <div class="u-form__row">
             <div class="u-field">
               <label for="dEmail">Email</label>
-              <input id="dEmail" name="email" type="email" placeholder="name@company.ru" />
+              <input id="dEmail" name="email" type="email" autocomplete="email" placeholder="name@company.ru" />
             </div>
             <div class="u-field">
               <label for="dTopic">Тема заявки</label>
@@ -173,7 +173,7 @@
             <textarea id="dComment" name="comment" rows="2" placeholder="Опишите объект, стадию проекта или сроки"></textarea>
           </div>
           <label class="form__agree">
-            <input type="checkbox" required checked />
+            <input type="checkbox" required />
             <span>Я даю согласие на обработку персональных данных согласно <button type="button" data-open-modal="privacy">Политике конфиденциальности</button></span>
           </label>
           <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
@@ -204,6 +204,10 @@
     </div>
   </nav>
 
+  <noscript>
+    <p class="noscript-note">Меню разделов, фильтры и анимации требуют JavaScript — без них эти элементы скрыты. Форма заявки отправляется и без JavaScript.</p>
+  </noscript>
+
   <main>
 
     <section class="page-hero">
@@ -211,7 +215,7 @@
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
           <a href="index.html">Главная</a>
           <span class="breadcrumbs__sep">/</span>
-          <span class="breadcrumbs__current">Этапы работ</span>
+          <span class="breadcrumbs__current" aria-current="page">Этапы работ</span>
         </nav>
         <span class="kicker">Процесс и документация</span>
         <h1 class="page-hero__title">5 этапов реализации проекта под ключ</h1>
@@ -417,21 +421,22 @@
             </div>
           </div>
 
-          <form class="u-form" data-inquiry-form>
+          <form class="u-form" data-inquiry-form method="post" action="https://formsubmit.co/info@artrays.ru" enctype="multipart/form-data">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;border:0;padding:0;margin:0;" />
             <div class="u-form__row">
               <div class="u-field">
                 <label for="fName">Имя*</label>
-                <input id="fName" name="name" type="text" placeholder="Иван" required />
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="Иван" required />
               </div>
               <div class="u-field">
                 <label for="fPhone">Номер телефона*</label>
-                <input id="fPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
+                <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required />
               </div>
             </div>
             <div class="u-form__row">
               <div class="u-field">
                 <label for="fEmail">Email</label>
-                <input id="fEmail" name="email" type="email" placeholder="name@company.ru" />
+                <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="name@company.ru" />
               </div>
               <div class="u-field">
                 <label for="fTopic">Тема заявки</label>
@@ -450,10 +455,10 @@
             <label class="file-drop">
               <span class="file-drop__name">Прикрепить файл (ТЗ, проект, чертежи)</span>
               <span style="color:var(--accent-warm);font-weight:500;">Выбрать</span>
-              <input type="file" name="attachment" />
+              <input type="file" name="attachment" accept=".pdf,.doc,.docx,.dwg,.dxf,.xls,.xlsx,.png,.jpg,.jpeg,.zip,.rar" />
             </label>
             <label class="form__agree">
-              <input type="checkbox" required checked />
+              <input type="checkbox" required />
               <span>Я даю согласие на обработку персональных данных в соответствии с <button type="button" data-open-modal="privacy">Политикой конфиденциальности</button></span>
             </label>
             <div>
@@ -483,7 +488,7 @@
         </div>
 
         <div>
-          <h4 class="footer__heading">Виды освещения</h4>
+          <h3 class="footer__heading">Виды освещения</h3>
           <ul class="footer__list">
             <li><a href="projects/mosty-i-avtodorogi.html">Мосты и автодороги</a></li>
             <li><a href="projects/tonneli-asuo.html">Тоннели и АСУО</a></li>
@@ -495,7 +500,7 @@
         </div>
 
         <div>
-          <h4 class="footer__heading">Компания</h4>
+          <h3 class="footer__heading">Компания</h3>
           <ul class="footer__list">
             <li><a href="directions.html">Виды освещения</a></li>
             <li><a href="portfolio.html">Портфолио</a></li>
@@ -506,7 +511,7 @@
         </div>
 
         <div>
-          <h4 class="footer__heading">Контакты и реквизиты</h4>
+          <h3 class="footer__heading">Контакты и реквизиты</h3>
           <div style="font-size:14px;color:var(--text-3);line-height:1.7;">
             <div><a href="tel:+74955325352" style="color:#fff;font-size:18px;font-weight:400;">+7 495 532 53 52</a></div>
             <div><a href="mailto:info@artrays.ru" style="color:var(--accent-warm);">info@artrays.ru</a></div>
@@ -540,6 +545,7 @@
         <h4>2. Цели обработки</h4>
         <p>Обработка персональных данных (имя, телефон, email, текст заявки) осуществляется исключительно для связи с пользователем, подготовки расчётов и коммерческих предложений.</p>
         <h4>3. Защита данных и контакты</h4>
+        <p>Для приёма заявок с сайта используется сторонний сервис форм FormSubmit (formsubmit.co): при отправке формы введённые в ней сведения передаются этому сервису только для доставки сообщения Оператору на info@artrays.ru.</p>
         <p>Оператор не передаёт персональные данные третьим лицам без согласия субъекта, за исключением случаев, предусмотренных законодательством РФ. Вопросы направляйте на <a href="mailto:info@artrays.ru" style="color:var(--accent-warm);">info@artrays.ru</a>.</p>
       </div>
     </div>
@@ -560,8 +566,8 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script src="main.js" defer></script>
 </body>
 </html>

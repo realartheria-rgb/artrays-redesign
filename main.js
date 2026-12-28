@@ -1,6 +1,9 @@
 (() => {
   'use strict';
 
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   if (hasGsap) {
@@ -8,50 +11,82 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Deliberate Cinematic Rounded-Curtain Preloader (~3.4s, svet-expert.com)
+     1. Cinematic ART RAYS SVG Motion Preloader (8-ray spring + prism sweep)
      ------------------------------------------------------------------------ */
   const preloader = document.getElementById('loadingScreen');
-  const preloaderWord = document.getElementById('loadingWord');
   const preloaderCurve = document.getElementById('loadingCurve');
-  const preloaderFill = document.getElementById('loadingFill');
-  const preloaderPct = document.getElementById('loadingPct');
+  const preloaderSvg = document.getElementById('art-rays-preloader-svg');
 
-  if (preloader && preloaderWord) {
-    const words = [
-      'Освещение',
-      'Архитектура',
-      'Мосты и дороги',
-      'Парки и фасады',
-      'Памятники и ОКН',
-      'Art Rays'
-    ];
+  if (preloader && preloaderSvg) {
     if (reducedMotion) {
       preloader.style.display = 'none';
     } else {
-      let dismissed = false;
-      let idx = 0;
-      const stepMs = 460;
-      const totalSteps = words.length;
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const X_ANCHORS = [14, 78, 142, 206];
+      const BASELINE_Y = 142;
+      const RAY_COUNT = 8;
+      const COPPER_INDEX = 3;
 
-      const updateProgress = (step) => {
-        const pct = Math.min(100, Math.round((step / totalSteps) * 100));
-        if (preloaderFill) preloaderFill.style.width = `${pct}%`;
-        if (preloaderPct) preloaderPct.textContent = `${String(pct).padStart(2, '0')}%`;
-      };
-      updateProgress(1);
+      const raysGroup = document.getElementById('preloader-emblem-rays');
+      const maskRaysGroup = document.getElementById('preloader-mask-rays');
+      const prismBeam = document.getElementById('preloader-prism-beam');
+      const wmPaths = Array.from(preloaderSvg.querySelectorAll('.pl-wm-path'));
+
+      const rays = [];
+      for (let i = 0; i < RAY_COUNT; i++) {
+        const t = 1 - i / 7;
+        const targetY = [
+          BASELINE_Y - t * 64,
+          BASELINE_Y - t * 128,
+          BASELINE_Y - t * 64,
+          BASELINE_Y - t * 128
+        ];
+        const poly = document.createElementNS(SVG_NS, 'polyline');
+        poly.setAttribute('stroke-width', '4.4');
+        poly.setAttribute('stroke-linecap', 'round');
+        poly.setAttribute('stroke-linejoin', 'round');
+        poly.setAttribute('fill', 'none');
+        poly.setAttribute('stroke', i === COPPER_INDEX ? '#ff4e16' : '#ffffff');
+        if (i === COPPER_INDEX) {
+          poly.setAttribute('filter', 'url(#preloader-copper-glow)');
+        }
+        const maskPoly = document.createElementNS(SVG_NS, 'polyline');
+        raysGroup.appendChild(poly);
+        maskRaysGroup.appendChild(maskPoly);
+        rays.push({ index: i, t, targetY, poly, maskPoly, morph: 0, morphVel: 0, morphTarget: 0, draw: 0 });
+      }
+
+      const wordmarkItems = wmPaths.map((pathEl) => {
+        const len = pathEl.getTotalLength();
+        const group = pathEl.closest('.pl-letter');
+        const letterIdx = parseInt(group.getAttribute('data-letter'), 10);
+        pathEl.style.strokeDasharray = `${len} ${len}`;
+        pathEl.style.strokeDashoffset = `${len}`;
+        return { el: pathEl, len, letterIdx };
+      });
+
+      const easeOutExpo = (x) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+      const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+      let dismissed = false;
+      let rafId = null;
+      let beamActive = false;
+      let beamX = -260;
+      const startTime = performance.now();
+      let lastTime = startTime;
 
       const dismiss = () => {
         if (dismissed) return;
         dismissed = true;
-        clearInterval(timer);
-        updateProgress(totalSteps);
+        if (rafId) cancelAnimationFrame(rafId);
         if (hasGsap) {
           const tl = window.gsap.timeline({
             onComplete: () => { preloader.style.display = 'none'; }
           });
-          tl.to(preloaderCurve, { height: 0, duration: 0.95, ease: 'power4.inOut' }, 0)
-            .to(preloader, { yPercent: -115, duration: 1.0, ease: 'power4.inOut' }, 0)
-            .fromTo('.once-in', { y: 44, opacity: 0.15 }, { y: 0, opacity: 1, duration: 0.95, stagger: 0.1, ease: 'expo.out' }, 0.3);
+          tl.to(preloaderCurve, { height: 0, duration: 0.85, ease: 'power4.inOut' }, 0)
+            .to(preloader, { yPercent: -115, duration: 0.9, ease: 'power4.inOut' }, 0)
+            .fromTo('.once-in', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1, ease: 'expo.out' }, 0.28);
         } else {
           preloader.style.display = 'none';
         }
@@ -59,20 +94,98 @@
 
       preloader.addEventListener('click', dismiss);
 
-      const timer = setInterval(() => {
-        idx += 1;
-        if (idx >= totalSteps) {
-          clearInterval(timer);
-          setTimeout(dismiss, 520);
+      const tick = (now) => {
+        if (dismissed) return;
+        const dt = Math.min(0.033, (now - lastTime) / 1000);
+        lastTime = now;
+        const elapsed = (now - startTime) / 1000;
+
+        // Phase A: Horizon baseline
+        const baseRay = rays[7];
+        baseRay.draw = easeOutExpo(clamp01(elapsed / 0.45));
+        baseRay.morphTarget = 1;
+
+        // Phase B: Accent ray ignites
+        const copperRay = rays[COPPER_INDEX];
+        copperRay.draw = easeOutExpo(clamp01((elapsed - 0.2) / 0.55));
+        copperRay.morphTarget = elapsed >= 0.35 ? 1 : 0;
+        copperRay.poly.style.opacity = clamp01(copperRay.draw * 1.4).toFixed(3);
+
+        // Phase C: Harmonic cascade
+        rays.forEach((ray) => {
+          if (ray.index === 7 || ray.index === COPPER_INDEX) return;
+          const dist = Math.abs(ray.index - COPPER_INDEX);
+          const delay = 0.4 + dist * 0.065;
+          ray.draw = easeOutExpo(clamp01((elapsed - (delay - 0.1)) / 0.48));
+          ray.morphTarget = elapsed >= delay ? 1 : 0;
+        });
+
+        // Phase D: Wordmark stroke reveal
+        wordmarkItems.forEach((item) => {
+          const delay = 0.65 + item.letterIdx * 0.08;
+          const eased = easeInOutCubic(clamp01((elapsed - delay) / 0.52));
+          item.el.style.strokeDashoffset = `${(item.len * (1 - eased)).toFixed(2)}`;
+        });
+
+        // Phase E: Optical prism sweep
+        if (elapsed >= 1.25 && !beamActive && beamX < 0) {
+          beamActive = true;
+          prismBeam.setAttribute('opacity', '1');
+        }
+        if (beamActive) {
+          beamX += 980 * dt;
+          prismBeam.setAttribute('x', beamX.toFixed(1));
+          if (beamX > 880) {
+            beamActive = false;
+            prismBeam.setAttribute('opacity', '0');
+          }
+        }
+
+        // Update ray spring physics
+        rays.forEach((ray) => {
+          const stiffness = ray.index === COPPER_INDEX ? 175 : 155;
+          const damping = ray.index === COPPER_INDEX ? 15 : 13.5;
+          const force = (ray.morphTarget - ray.morph) * stiffness;
+          ray.morphVel = (ray.morphVel + force * dt) * Math.exp(-damping * dt);
+          ray.morph += ray.morphVel * dt;
+
+          const y0 = BASELINE_Y + (ray.targetY[0] - BASELINE_Y) * ray.morph;
+          const y1 = BASELINE_Y + (ray.targetY[1] - BASELINE_Y) * ray.morph;
+          const y2 = BASELINE_Y + (ray.targetY[2] - BASELINE_Y) * ray.morph;
+          const y3 = BASELINE_Y + (ray.targetY[3] - BASELINE_Y) * ray.morph;
+
+          const pts = `${X_ANCHORS[0]},${y0.toFixed(2)} ${X_ANCHORS[1]},${y1.toFixed(2)} ${X_ANCHORS[2]},${y2.toFixed(2)} ${X_ANCHORS[3]},${y3.toFixed(2)}`;
+          ray.poly.setAttribute('points', pts);
+          ray.maskPoly.setAttribute('points', pts);
+
+          const approxLen =
+            Math.hypot(X_ANCHORS[1] - X_ANCHORS[0], y1 - y0) +
+            Math.hypot(X_ANCHORS[2] - X_ANCHORS[1], y2 - y1) +
+            Math.hypot(X_ANCHORS[3] - X_ANCHORS[2], y3 - y2);
+
+          if (ray.draw >= 0.999) {
+            ray.poly.style.strokeDasharray = 'none';
+            ray.poly.style.strokeDashoffset = '0';
+          } else if (ray.index === 7) {
+            const visible = approxLen * ray.draw;
+            const gap = approxLen - visible;
+            ray.poly.style.strokeDasharray = `${visible.toFixed(1)} ${approxLen.toFixed(1)}`;
+            ray.poly.style.strokeDashoffset = `${(-gap * 0.5).toFixed(1)}`;
+          } else {
+            const visible = approxLen * ray.draw;
+            ray.poly.style.strokeDasharray = `${visible.toFixed(1)} ${approxLen.toFixed(1)}`;
+            ray.poly.style.strokeDashoffset = '0';
+          }
+        });
+
+        if (elapsed >= 2.25) {
+          dismiss();
           return;
         }
-        preloaderWord.classList.add('is-fading');
-        setTimeout(() => {
-          preloaderWord.innerHTML = `${words[idx]}<span>.</span>`;
-          preloaderWord.classList.remove('is-fading');
-          updateProgress(idx + 1);
-        }, 160);
-      }, stepMs);
+        rafId = requestAnimationFrame(tick);
+      };
+
+      rafId = requestAnimationFrame(tick);
     }
   }
 
@@ -97,7 +210,7 @@
         return;
       }
       a.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
         e.preventDefault();
         pageCurtain.classList.add('is-active');
         setTimeout(() => {
@@ -188,78 +301,128 @@
   if (hasGsap && !reducedMotion) {
     const mm = window.gsap.matchMedia();
 
-    // 4A. Pinned Hero Clip-Path Light-Beam Morph + Flying Directions (desktop >= 1024px)
-    mm.add('(min-width: 1024px)', () => {
-      const heroStage = document.querySelector('.hero-stage');
-      const beamClip = document.getElementById('heroBeamClip');
-      const beamAura = document.getElementById('heroBeamAura');
-      const arrival = document.getElementById('heroArrival');
-      const visualWrap = document.getElementById('heroVisualWrap');
-      const leftItems = window.gsap.utils.toArray('.fly-item--left');
-      const rightItems = window.gsap.utils.toArray('.fly-item--right');
-      const pills = window.gsap.utils.toArray('.fly-pill');
-
-      if (!heroStage || !beamClip) return;
-
-      const heroTl = window.gsap.timeline({
-        scrollTrigger: {
-          trigger: heroStage,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.65
+    // 4A. Hero Clean Parallax Scrub
+    const heroMediaImg = document.querySelector('.hero-clean__media img');
+    if (heroMediaImg) {
+      window.gsap.fromTo(
+        heroMediaImg,
+        { scale: 1.02, yPercent: 0 },
+        {
+          scale: 1.12,
+          yPercent: 8,
+          ease: 'none',
+          scrollTrigger: { trigger: '.hero-clean', start: 'top top', end: 'bottom top', scrub: true }
         }
-      });
+      );
+    }
 
-      // Phase 1 (0 -> 0.45): H1 fades out, fullscreen hero morphs into diagonal light-beam slash!
-      heroTl
-        .to(arrival, { opacity: 0, y: -64, duration: 0.22, ease: 'none' }, 0)
-        .fromTo(
-          beamClip,
-          { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' },
-          { clipPath: 'polygon(53.5% 17%, 61.5% 17%, 46.5% 83%, 38.5% 83%)', duration: 0.48, ease: 'power2.inOut' },
-          0.02
-        )
-        .to(beamAura, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0.12)
-        // Phase 2 (0.22 -> 0.62): Monumental directions fly in from left & right around the beam!
-        .fromTo(
-          leftItems,
-          { xPercent: -140, opacity: 0 },
-          { xPercent: 0, opacity: 1, stagger: 0.04, duration: 0.36, ease: 'power3.out' },
-          0.2
-        )
-        .fromTo(
-          rightItems,
-          { xPercent: 140, opacity: 0 },
-          { xPercent: 0, opacity: 1, stagger: 0.04, duration: 0.36, ease: 'power3.out' },
-          0.2
-        )
-        .fromTo(
-          pills,
-          { y: 70, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.03, duration: 0.28, ease: 'power2.out' },
-          0.36
-        )
-        // Phase 3 (0.76 -> 1.0): Recede smoothly as Portfolio rises from below
-        .to([visualWrap, '.hero-fly-layer'], { scale: 0.86, opacity: 0.15, duration: 0.24, ease: 'none' }, 0.76);
+    // 4A-2. Full-Width Cinema Break Scroll Aperture Expand
+    const cinemaViewport = document.getElementById('showreelViewport');
+    if (cinemaViewport) {
+      window.gsap.fromTo(
+        cinemaViewport,
+        { clipPath: 'inset(5% 6% 5% 6% round 14px)', scale: 0.96 },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 0px)',
+          scale: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#showreel',
+            start: 'top 88%',
+            end: 'top 25%',
+            scrub: 0.6
+          }
+        }
+      );
+    }
+
+    // 4B. Staggered Scroll Reveals for Sections, Cards, Lists
+    window.gsap.utils.toArray('.section__head, .project-band__info, .dual-card, .home-teaser-list li, .dir-row').forEach((el, i) => {
+      window.gsap.fromTo(
+        el,
+        { y: 32, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+        }
+      );
     });
 
-    // 4B. Hovering flying directions swaps the image inside the diagonal light-beam window!
-    const heroImg = document.getElementById('heroBeamImg');
-    const defaultHeroSrc = heroImg ? heroImg.getAttribute('src') : '';
-    document.querySelectorAll('.fly-item[data-hero-img]').forEach((item) => {
-      item.addEventListener('mouseenter', () => {
-        if (!heroImg) return;
-        const src = item.getAttribute('data-hero-img');
-        if (src && heroImg.getAttribute('src') !== src) {
-          heroImg.setAttribute('src', src);
+    window.gsap.utils.toArray('.plate').forEach((plate, i) => {
+      window.gsap.fromTo(
+        plate,
+        { y: 44, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          delay: (i % 2) * 0.12,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: plate, start: 'top 88%', once: true }
         }
-      });
-      item.addEventListener('mouseleave', () => {
-        if (heroImg && defaultHeroSrc) {
-          heroImg.setAttribute('src', defaultHeroSrc);
-        }
-      });
+      );
+      const media = plate.querySelector('.plate__media');
+      const img = plate.querySelector('.plate__media img');
+      if (media) {
+        window.gsap.fromTo(
+          media,
+          { clipPath: 'inset(14% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.0,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: plate, start: 'top 88%', once: true }
+          }
+        );
+      }
+      if (img) {
+        window.gsap.fromTo(
+          img,
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: 'none',
+            scrollTrigger: { trigger: plate, start: 'top bottom', end: 'bottom top', scrub: true }
+          }
+        );
+      }
     });
+
+    // Staggered dual-list items & footer columns
+    window.gsap.utils.toArray('.dual-list').forEach((list) => {
+      const items = list.querySelectorAll('li');
+      window.gsap.fromTo(
+        items,
+        { x: -18, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: list, start: 'top 88%', once: true }
+        }
+      );
+    });
+
+    const footerCols = window.gsap.utils.toArray('.footer__top > div');
+    if (footerCols.length) {
+      window.gsap.fromTo(
+        footerCols,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.footer', start: 'top 92%', once: true }
+        }
+      );
+    }
 
     // 4C. Animated drawing hairlines (width/scaleX 0 -> 1 on viewport enter)
     window.gsap.utils.toArray('.project-band__top-line, .dir-row__border').forEach((line) => {
@@ -366,6 +529,173 @@
   }
 
   /* ------------------------------------------------------------------------
+     4I. Full-Width Showreel Progress + Ambient Light + Hero Volumetric Canvas
+     ------------------------------------------------------------------------ */
+  const heroBgVideo = document.getElementById('heroBgVideo');
+  const showreelProgressBar = document.getElementById('showreelProgressBar');
+  if (heroBgVideo) {
+    heroBgVideo.muted = true;
+    heroBgVideo.defaultMuted = true;
+    heroBgVideo.playsInline = true;
+    heroBgVideo.loop = true;
+
+    heroBgVideo.addEventListener('timeupdate', () => {
+      const dur = heroBgVideo.duration || 93.23;
+      const cur = heroBgVideo.currentTime || 0;
+      if (showreelProgressBar) {
+        showreelProgressBar.style.width = `${Math.min(100, (cur / dur) * 100).toFixed(2)}%`;
+      }
+    });
+
+    if (reducedMotion) {
+      heroBgVideo.pause();
+    } else {
+      const startPlay = () => {
+        const p = heroBgVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      };
+      if (heroBgVideo.readyState >= 2) {
+        startPlay();
+      } else {
+        heroBgVideo.addEventListener('canplay', startPlay, { once: true });
+      }
+    }
+  }
+
+  const ambientLight = document.getElementById('ambientLight');
+  if (ambientLight && !reducedMotion) {
+    window.addEventListener('pointermove', (e) => {
+      ambientLight.style.setProperty('--mouse-x', `${((e.clientX / window.innerWidth) * 100).toFixed(1)}%`);
+      ambientLight.style.setProperty('--mouse-y', `${((e.clientY / window.innerHeight) * 100).toFixed(1)}%`);
+    }, { passive: true });
+  }
+
+  const lightCanvas = document.getElementById('heroLightCanvas');
+  if (lightCanvas && !reducedMotion) {
+    const ctx = lightCanvas.getContext('2d');
+    let w = 0;
+    let h = 0;
+    let mx = 0.55;
+    let my = 0.42;
+    let tmx = 0.55;
+    let tmy = 0.42;
+
+    const resize = () => {
+      const rect = lightCanvas.parentElement.getBoundingClientRect();
+      w = lightCanvas.width = Math.max(1, Math.floor(rect.width));
+      h = lightCanvas.height = Math.max(1, Math.floor(rect.height));
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const heroEl = document.getElementById('begin');
+    if (heroEl) {
+      heroEl.addEventListener('pointermove', (e) => {
+        const r = heroEl.getBoundingClientRect();
+        tmx = (e.clientX - r.left) / Math.max(1, r.width);
+        tmy = (e.clientY - r.top) / Math.max(1, r.height);
+      }, { passive: true });
+    }
+
+    const motes = Array.from({ length: 28 }, (_, i) => ({
+      x: (i * 0.037) % 1,
+      y: (i * 0.071) % 1,
+      r: 0.8 + (i % 3) * 0.7,
+      vy: 0.00018 + (i % 4) * 0.00008,
+      vx: ((i % 2 === 0 ? 1 : -1) * 0.00006),
+      a: 0.18 + (i % 5) * 0.08
+    }));
+
+    const drawLight = (now) => {
+      mx += (tmx - mx) * 0.06;
+      my += (tmy - my) * 0.06;
+      ctx.clearRect(0, 0, w, h);
+
+      // Volumetric architectural light beams
+      const pulse = 0.85 + Math.sin(now * 0.0012) * 0.15;
+      const cx = w * mx;
+      const cy = h * my;
+
+      const spot = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.42);
+      spot.addColorStop(0, `rgba(255, 118, 59, ${(0.18 * pulse).toFixed(3)})`);
+      spot.addColorStop(0.45, `rgba(255, 78, 22, ${(0.07 * pulse).toFixed(3)})`);
+      spot.addColorStop(1, 'rgba(255, 78, 22, 0)');
+      ctx.fillStyle = spot;
+      ctx.fillRect(0, 0, w, h);
+
+      // Diagonal architectural beam sweep
+      ctx.save();
+      ctx.translate(w * 0.62 + (mx - 0.5) * 90, -h * 0.1);
+      ctx.rotate(0.32 + (mx - 0.5) * 0.08);
+      const beamGrad = ctx.createLinearGradient(0, 0, 0, h * 1.3);
+      beamGrad.addColorStop(0, 'rgba(255, 118, 59, 0.14)');
+      beamGrad.addColorStop(0.6, 'rgba(255, 78, 22, 0.04)');
+      beamGrad.addColorStop(1, 'rgba(255, 78, 22, 0)');
+      ctx.fillStyle = beamGrad;
+      ctx.beginPath();
+      ctx.moveTo(-60, 0);
+      ctx.lineTo(60, 0);
+      ctx.lineTo(260, h * 1.3);
+      ctx.lineTo(-260, h * 1.3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Floating light motes
+      motes.forEach((m) => {
+        m.y -= m.vy;
+        m.x += m.vx;
+        if (m.y < 0) m.y = 1;
+        if (m.x < 0) m.x = 1;
+        if (m.x > 1) m.x = 0;
+        ctx.beginPath();
+        ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 180, 130, ${m.a})`;
+        ctx.fill();
+      });
+
+      requestAnimationFrame(drawLight);
+    };
+    requestAnimationFrame(drawLight);
+  }
+
+  if (!reducedMotion && window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) {
+    // 3D Tilt + Spotlight Glow on .plate and .dual-card
+    document.querySelectorAll('.plate, .dual-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / Math.max(1, r.width);
+        const py = (e.clientY - r.top) / Math.max(1, r.height);
+        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+        if (card.classList.contains('plate')) {
+          const rx = (0.5 - py) * 5;
+          const ry = (px - 0.5) * 6;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        if (card.classList.contains('plate')) {
+          card.style.transform = '';
+        }
+      });
+    });
+
+    // Magnetic pull on .wipe-btn
+    document.querySelectorAll('.wipe-btn').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      5. Cursor-Follow Floating Image Directory (exact svet-expert.com vf()!)
      ------------------------------------------------------------------------ */
   const floatPreview = document.getElementById('dirFloatPreview');
@@ -413,14 +743,26 @@
     mobile: document.getElementById('drawerMobile')
   };
   let activeDrawer = null;
+  let lastFocused = null;
+
+  function syncBurgerLabel(open) {
+    document.querySelectorAll('[data-drawer-toggle="mobile"]').forEach((b) => {
+      b.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    });
+  }
 
   function closeAllDrawers() {
+    const hadOpen = activeDrawer !== null;
+    const restore = lastFocused;
     Object.values(drawers).forEach((el) => el && el.classList.remove('is-open'));
     document.querySelectorAll('[data-drawer-toggle]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
     if (backdrop) backdrop.classList.remove('is-open');
     if (header) header.classList.remove('drawer-open');
     document.body.classList.remove('no-scroll');
+    syncBurgerLabel(false);
     activeDrawer = null;
+    lastFocused = null;
+    if (hadOpen && restore && document.contains(restore)) restore.focus();
   }
 
   function openDrawer(name, prefill) {
@@ -429,6 +771,7 @@
       return;
     }
     closeAllDrawers();
+    lastFocused = document.activeElement;
     const target = drawers[name];
     if (!target) return;
     target.classList.add('is-open');
@@ -437,6 +780,9 @@
     document.body.classList.add('no-scroll');
     document.querySelectorAll(`[data-drawer-toggle="${name}"]`).forEach((b) => b.setAttribute('aria-expanded', 'true'));
     activeDrawer = name;
+    if (name === 'mobile') syncBurgerLabel(true);
+    const firstFocusable = target.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    if (firstFocusable) firstFocusable.focus();
 
     if (name === 'connect' && prefill) {
       const comment = target.querySelector('textarea[name="comment"]');
@@ -517,9 +863,15 @@
     caseDetail: caseModal
   };
 
+  let lastModalFocus = null;
+
   function closeModals() {
+    const anyOpen = Object.values(modals).some((m) => m && m.classList.contains('is-open'));
+    const restore = lastModalFocus;
     Object.values(modals).forEach((m) => m && m.classList.remove('is-open'));
     if (!activeDrawer) document.body.classList.remove('no-scroll');
+    lastModalFocus = null;
+    if (anyOpen && restore && document.contains(restore)) restore.focus();
   }
 
   document.querySelectorAll('.plate[data-case-title]').forEach((plate) => {
@@ -532,10 +884,10 @@
 
       caseModalTitle.textContent = title;
       caseModalBody.innerHTML =
-        `<img src="${img}" alt="${title}" />` +
-        `<p>${scope}</p>` +
+        `<img src="${esc(img)}" alt="${esc(title)}" />` +
+        `<p>${esc(scope)}</p>` +
         `<h4>Состав работ и инженерные решения</h4>` +
-        `<ul>${points.map((p) => `<li>${p}</li>`).join('')}</ul>` +
+        `<ul>${points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` +
         `<button type="button" class="wipe-btn wipe-btn--lg" id="caseOrderBtn">Обсудить аналогичный объект →</button>`;
 
       document.getElementById('caseOrderBtn')?.addEventListener('click', () => {
@@ -543,8 +895,10 @@
         openDrawer('connect', title);
       });
 
+      lastModalFocus = document.activeElement;
       caseModal.classList.add('is-open');
       document.body.classList.add('no-scroll');
+      caseModal.querySelector('.modal__close')?.focus();
     });
   });
 
@@ -553,8 +907,10 @@
       e.preventDefault();
       const m = modals[btn.getAttribute('data-open-modal')];
       if (!m) return;
+      lastModalFocus = document.activeElement;
       m.classList.add('is-open');
       document.body.classList.add('no-scroll');
+      m.querySelector('.modal__close')?.focus();
     });
   });
 
@@ -587,6 +943,12 @@
       const comment = (fd.get('comment') || '').toString().trim();
       const fileInput = form.querySelector('input[type="file"]');
 
+      const honey = fd.get('_honey');
+      if (honey && String(honey).trim() !== '') {
+        form.reset();
+        return;
+      }
+
       const mailtoHref =
         `mailto:info@artrays.ru?subject=${encodeURIComponent('ArtRays — ' + topic)}` +
         `&body=${encodeURIComponent(`Имя: ${name}\nТелефон: ${phone}\nEmail: ${email || '—'}\nТема: ${topic}\n\n${comment}`)}`;
@@ -605,21 +967,26 @@
       if (fileInput?.files?.[0]) payload.append('attachment', fileInput.files[0]);
 
       let ok = false;
+      const ctrl = new AbortController();
+      const netTimer = setTimeout(() => ctrl.abort(), 15000);
       try {
         const res = await fetch('https://formsubmit.co/ajax/info@artrays.ru', {
           method: 'POST',
           headers: { Accept: 'application/json' },
-          body: payload
+          body: payload,
+          signal: ctrl.signal
         });
         ok = res.ok;
       } catch (_err) {
         ok = false;
+      } finally {
+        clearTimeout(netTimer);
       }
 
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origText; }
       if (status) {
         status.innerHTML = ok
-          ? `Спасибо, <strong>${name || 'коллега'}</strong>! Заявка по теме «${topic}» отправлена на <strong>info@artrays.ru</strong>. Свяжемся с вами по номеру ${phone}.`
+          ? `Спасибо, <strong>${esc(name) || 'коллега'}</strong>! Заявка по теме «${esc(topic)}» отправлена на <strong>info@artrays.ru</strong>. Свяжемся с вами по номеру ${esc(phone)}.`
           : `Не удалось отправить автоматически. Откройте готовое письмо: <a href="${mailtoHref}" style="color:#ff763b;text-decoration:underline;">info@artrays.ru</a> или позвоните <a href="tel:+74955325352" style="color:#ff763b;text-decoration:underline;">+7 495 532 53 52</a>.`;
         status.classList.add('is-visible');
       }

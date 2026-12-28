@@ -9,9 +9,8 @@
   <meta property="og:description" content="Портфолио и инженерные решения АртРэйс по архитектурному освещению мостов, тоннелей, парков, ОКН и фасадов." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <noscript><style>.burger,[data-drawer-toggle],.filter-bar,.cursor-badge,.page-curtain,.dir-float-preview,.scroll-progress{display:none!important}</style></noscript>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -125,7 +124,7 @@
     <div class="container top-drawer__inner">
       <div class="drawer-connect-grid">
         <div>
-          <h3 class="display-h2" style="font-size:clamp(28px,3vw,42px);margin-bottom:28px;">Связаться с нами</h3>
+          <div class="display-h2" style="font-size:clamp(28px,3vw,42px);margin-bottom:28px;">Связаться с нами</div>
           <div class="contact-block" style="margin-top:0;">
             <div>
               <div class="contact-item__label">Телефон</div>
@@ -142,21 +141,22 @@
           </div>
         </div>
 
-        <form class="u-form" data-inquiry-form>
+        <form class="u-form" data-inquiry-form method="post" action="https://formsubmit.co/info@artrays.ru" enctype="multipart/form-data">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;border:0;padding:0;margin:0;" />
           <div class="u-form__row">
             <div class="u-field">
               <label for="dName">Имя*</label>
-              <input id="dName" name="name" type="text" placeholder="Иван" required />
+              <input id="dName" name="name" type="text" autocomplete="name" placeholder="Иван" required />
             </div>
             <div class="u-field">
               <label for="dPhone">Номер телефона*</label>
-              <input id="dPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
+              <input id="dPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required />
             </div>
           </div>
           <div class="u-form__row">
             <div class="u-field">
               <label for="dEmail">Email</label>
-              <input id="dEmail" name="email" type="email" placeholder="name@company.ru" />
+              <input id="dEmail" name="email" type="email" autocomplete="email" placeholder="name@company.ru" />
             </div>
             <div class="u-field">
               <label for="dTopic">Тема заявки</label>
@@ -173,7 +173,7 @@
             <textarea id="dComment" name="comment" rows="2" placeholder="Опишите объект, стадию проекта или сроки"></textarea>
           </div>
           <label class="form__agree">
-            <input type="checkbox" required checked />
+            <input type="checkbox" required />
             <span>Я даю согласие на обработку персональных данных согласно <button type="button" data-open-modal="privacy">Политике конфиденциальности</button></span>
           </label>
           <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
@@ -204,6 +204,10 @@
     </div>
   </nav>
 
+  <noscript>
+    <p class="noscript-note">Меню разделов, фильтры и анимации требуют JavaScript — без них эти элементы скрыты. Форма заявки отправляется и без JavaScript.</p>
+  </noscript>
+
   <main>
 
     <section class="page-hero">
@@ -211,7 +215,7 @@
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
           <a href="index.html">Главная</a>
           <span class="breadcrumbs__sep">/</span>
-          <span class="breadcrumbs__current">Портфолио</span>
+          <span class="breadcrumbs__current" aria-current="page">Портфолио</span>
         </nav>
         <span class="kicker">Портфолио и компетенции</span>
         <h1 class="page-hero__title">Решения по типам объектов</h1>
@@ -226,15 +230,17 @@
       <div class="container">
         <div class="filter-bar" role="group" aria-label="Фильтр портфолио">
           <button type="button" class="filter-pill is-active" data-filter-cat="all" aria-pressed="true">Все объекты</button>
-          <button type="button" class="filter-pill" data-filter-cat="infrastructure" aria-pressed="false">Инфраструктура (мосты и тоннели)</button>
-          <button type="button" class="filter-pill" data-filter-cat="heritage" aria-pressed="false">Наследие и парки</button>
-          <button type="button" class="filter-pill" data-filter-cat="architecture" aria-pressed="false">Фасады, ЖК и спорт</button>
+          <button type="button" class="filter-pill" data-filter-cat="infrastructure" aria-pressed="false">Мосты и инфраструктура</button>
+          <button type="button" class="filter-pill" data-filter-cat="heritage" aria-pressed="false">ОКН, храмы и культура</button>
+          <button type="button" class="filter-pill" data-filter-cat="parks" aria-pressed="false">Парки и набережные</button>
+          <button type="button" class="filter-pill" data-filter-cat="architecture" aria-pressed="false">ЖК, БЦ и спорт</button>
+          <button type="button" class="filter-pill" data-filter-cat="masterplan" aria-pressed="false">Мастер-планы и дизайн-коды</button>
         </div>
 
         <div class="catalog-grid">
           <a href="projects/mosty-i-avtodorogi.html" class="catalog-card" data-cat="infrastructure" data-cursor="Изучить кейс">
             <div class="catalog-card__media">
-              <img src="assets/cat-1.png" alt="Мосты и автодороги" loading="lazy" />
+              <img src="assets/projects/kudymkar-bridge.jpg" alt="Мосты и автодороги — Мост Любви, Кудымкар" loading="lazy" />
               <span class="catalog-card__badge">АХП · Генподряд</span>
             </div>
             <div class="catalog-card__body">
@@ -266,7 +272,7 @@
           </a>
           <a href="projects/pamyatniki-okn.html" class="catalog-card" data-cat="heritage" data-cursor="Изучить кейс">
             <div class="catalog-card__media">
-              <img src="assets/cat-3.png" alt="Памятники и объекты культурного наследия" loading="lazy" />
+              <img src="assets/projects/rostov-uspensky.jpg" alt="Памятники и объекты культурного наследия — Успенский собор, Ростов Великий" loading="lazy" />
               <span class="catalog-card__badge">Согласование в ДКН</span>
             </div>
             <div class="catalog-card__body">
@@ -280,9 +286,9 @@
               </div>
             </div>
           </a>
-          <a href="projects/parki-i-naberezhnye.html" class="catalog-card" data-cat="heritage" data-cursor="Изучить кейс">
+          <a href="projects/parki-i-naberezhnye.html" class="catalog-card" data-cat="parks" data-cursor="Изучить кейс">
             <div class="catalog-card__media">
-              <img src="assets/cat-2.png" alt="Парки и набережные" loading="lazy" />
+              <img src="assets/projects/album-rogatka.jpg" alt="Парки и набережные — р. Рогатка, Южно-Сахалинск" loading="lazy" />
               <span class="catalog-card__badge">Ландшафтный свет</span>
             </div>
             <div class="catalog-card__body">
@@ -298,7 +304,7 @@
           </a>
           <a href="projects/fasady-zhk-bc.html" class="catalog-card" data-cat="architecture" data-cursor="Изучить кейс">
             <div class="catalog-card__media">
-              <img src="assets/cat-6.png" alt="Жилые комплексы, дворы, торговые и бизнес-центры" loading="lazy" />
+              <img src="assets/projects/aviatorov-zhk.jpg" alt="Жилые комплексы, дворы, торговые и бизнес-центры — ЖК Авиаторов" loading="lazy" />
               <span class="catalog-card__badge">16 разделов РД</span>
             </div>
             <div class="catalog-card__body">
@@ -314,7 +320,7 @@
           </a>
           <a href="projects/sportivnye-obekty.html" class="catalog-card" data-cat="architecture" data-cursor="Изучить кейс">
             <div class="catalog-card__media">
-              <img src="assets/cat-4.png" alt="Спортивные объекты" loading="lazy" />
+              <img src="assets/projects/avangard-stadium.jpg" alt="Спортивные объекты — стадион Авангард, Домодедово" loading="lazy" />
               <span class="catalog-card__badge">Событийный свет</span>
             </div>
             <div class="catalog-card__body">
@@ -325,6 +331,262 @@
               <div class="catalog-card__foot">
                 <span>Городская архитектура · Полный цикл</span>
                 <span>Открыть страницу решения →</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- РЕАЛЬНЫЕ КЕЙСЫ И КОНЦЕПЦИИ ИЗ АРХИВА АРТРЭЙС (2024–2026) -->
+          <a href="https://drive.google.com/drive/folders/1c1Mu1peO4JELjtU49vVX4nrTwQ2pI3xn" target="_blank" rel="noopener" class="catalog-card" data-cat="heritage" data-cursor="Открыть кейс">
+            <div class="catalog-card__media">
+              <img src="assets/projects/rostov-kremlin.jpg" alt="Ростовский кремль — архитектурная подсветка" loading="lazy" />
+              <span class="catalog-card__badge">ОКН · Визуализация</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Ростовский кремль</h2>
+                <p class="catalog-card__desc">Сценарии повседневного и праздничного освещения крепостных стен, башен и Успенского собора в Ростове Великом с деликатным подчёркиванием фактуры исторической кладки.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Ростов Великий · Ярославская обл.</span>
+                <span>Материалы ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1odhWBWLzpnOfdCzyd2vX9wEDQZzrZfdF/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="infrastructure" data-cursor="Открыть альбом">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-bridge-ob.jpg" alt="Мостовой переход через реку Обь — Сургут" loading="lazy" />
+              <span class="catalog-card__badge">АХО · СТР · 2024</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Мостовой переход через р. Обь</h2>
+                <p class="catalog-card__desc">Альбом концепции архитектурно-художественного освещения и светотехнических расчётов крупного мостового перехода в ХМАО.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Сургут, ХМАО · 2024</span>
+                <span>Альбом PDF ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1ftZQaBIqlqBYl-N1ZkxGp1ReLZbIbI_j/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="infrastructure" data-cursor="Открыть альбом">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-bridge-alabuga.jpg" alt="Пешеходный мост — Алабуга, Татарстан" loading="lazy" />
+              <span class="catalog-card__badge">АХО · 2026</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Пешеходный мост «Алабуга»</h2>
+                <p class="catalog-card__desc">Концепт-альбом архитектурно-художественной подсветки нового пешеходного моста на территории ОЭЗ «Алабуга».</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Алабуга, Татарстан · 2026</span>
+                <span>Альбом PDF ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/14F7vcOR6K-pQ4YViOVZnBgtUEU3bJOS8/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="heritage" data-cursor="Открыть альбом">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-vdnh.jpg" alt="ВДНХ — павильоны 16, 21, 22" loading="lazy" />
+              <span class="catalog-card__badge">АХО · ОКН</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">ВДНХ — павильоны 16, 21, 22</h2>
+                <p class="catalog-card__desc">Концепция архитектурной подсветки исторических павильонов выставочного комплекса с учётом ансамблевого восприятия.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Москва · Культура и ОКН</span>
+                <span>Альбом PDF ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1CbCPXvzlsUXb2JMA9QQBckxK9u3wUazY/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="heritage" data-cursor="Открыть альбом">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-kolomna.jpg" alt="Коломенский Кремль — стена и башни" loading="lazy" />
+              <span class="catalog-card__badge">АХО · ОКН</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Ансамбль «Коломенский Кремль»</h2>
+                <p class="catalog-card__desc">Альбом концепции деликатной подсветки крепостной стены и башен с проработкой тёплой цветовой температуры.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Коломна · Московская обл.</span>
+                <span>Альбом PDF ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/drive/folders/11xnfKu5Abx5UfUKkNBU3d4C-N_AeLTwO" target="_blank" rel="noopener" class="catalog-card" data-cat="heritage" data-cursor="Открыть кейс">
+            <div class="catalog-card__media">
+              <img src="assets/projects/church-levashovo.jpg" alt="Воскресенская церковь в Левашово — Ярославская область" loading="lazy" />
+              <span class="catalog-card__badge">АХО · Храмы</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">4 храма Ярославской области</h2>
+                <p class="catalog-card__desc">Концепции архитектурной подсветки ансамблей в Левашово, Бурмакино и Диевом Городище — мягкий акцентный свет без засветки крестов и куполов.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Ярославская область</span>
+                <span>Материалы ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/12_Pm4FIlw-zMcKGAGTVTPb5gnnp02wJj/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="heritage" data-cursor="Открыть альбом">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-msu.jpg" alt="Главное здание МГУ имени М.В. Ломоносова" loading="lazy" />
+              <span class="catalog-card__badge">АХО · СТР</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Главное здание МГУ им. Ломоносова</h2>
+                <p class="catalog-card__desc">Альбом концепции архитектурно-художественного освещения и светотехнических расчётов одной из ключевых высотных доминант Москвы.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Москва · Образование и ОКН</span>
+                <span>Альбом PDF ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1ugVgS6x8HgTyQ3SETbV4Wi2BcSFX3ozJ/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="parks" data-cursor="Открыть альбом">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-volkhov.jpg" alt="Набережная реки Волхов — Великий Новгород" loading="lazy" />
+              <span class="catalog-card__badge">ЛПО · 2026</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Набережная р. Волхов</h2>
+                <p class="catalog-card__desc">Концепция зенитных прожекторов и праздничного освещения набережной Великого Новгорода с учётом панорамного вида на Кремль.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Великий Новгород · 2026</span>
+                <span>Альбом PDF ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/18upM6bQEq6EDP1OGApku-0rrM9Nps6G3/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="architecture" data-cursor="Открыть альбом">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-scala.jpg" alt="Клубный дом SCALA — Москва" loading="lazy" />
+              <span class="catalog-card__badge">АХО · ЛПО · 2025</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Клубный дом SCALA</h2>
+                <p class="catalog-card__desc">Комплексные альбомы архитектурной подсветки фасада и ландшафтно-паркового освещения внутренней территории в Москве.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Москва · Премиум-класс · 2025</span>
+                <span>Альбом PDF ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1E_xwxPWra4CGhfJE_vNWwL_g7dKSjwk_/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="architecture" data-cursor="Открыть альбом">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-nevsky.jpg" alt="Бизнес-центр Nevsky Plaza — Москва" loading="lazy" />
+              <span class="catalog-card__badge">АХО · БЦ</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">БЦ Nevsky Plaza</h2>
+                <p class="catalog-card__desc">Концепция выразительной вечерней пластики двух башен бизнес-центра в Москве с защитой от паразитной засветки.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Москва · Деловая архитектура</span>
+                <span>Альбом PDF ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/drive/folders/1dldWxcMHPsf7nR7ZxkgYY-4r5wKoJ23X" target="_blank" rel="noopener" class="catalog-card" data-cat="architecture" data-cursor="Открыть кейс">
+            <div class="catalog-card__media">
+              <img src="assets/projects/khoroshevskoe-center.jpg" alt="Детский центр на Хорошевском шоссе — Москва" loading="lazy" />
+              <span class="catalog-card__badge">АХО · 2025</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Детский центр на Хорошевском ш.</h2>
+                <p class="catalog-card__desc">Тёплая фасадная подсветка с акцентной прорисовкой кокошника и оконных проёмов здания на Хорошевском шоссе.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Москва · 2025</span>
+                <span>Материалы ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/drive/folders/1RCQENY-0gtBOCyJTWlbU9vazwzWm8Ydf" target="_blank" rel="noopener" class="catalog-card" data-cat="architecture" data-cursor="Открыть кейс">
+            <div class="catalog-card__media">
+              <img src="assets/projects/zvezda-kislovodsk.jpg" alt="ЖК Звезда — Кисловодск" loading="lazy" />
+              <span class="catalog-card__badge">АХО · ЖК</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">ЖК «Звезда»</h2>
+                <p class="catalog-card__desc">Линейное контурное освещение карнизов и кровли жилого комплекса с пятью проработанными вариантами концепции.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Кисловодск · Ставропольский край</span>
+                <span>Материалы ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1w10rHhCr0KEEZ9VwjfEbiWFIh-3G6NHS/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="parks" data-cursor="Открыть альбом">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-mamison.jpg" alt="Гостиничный комплекс Mamison — Осетия" loading="lazy" />
+              <span class="catalog-card__badge">АХО · ЛПО</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Гостиничный комплекс «Mamison»</h2>
+                <p class="catalog-card__desc">Концепция вечерней среды горного курортного комплекса с тёплым деликатным светом, интегрированным в природный ландшафт.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Северная Осетия</span>
+                <span>Альбом PDF ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1sUwPHsTv8vVZj9zpkyR0jHRvN_XwuXoX/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="masterplan" data-cursor="Открыть мастер-план">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-suzdal-mp.jpg" alt="Световой мастер-план города Суздаль" loading="lazy" />
+              <span class="catalog-card__badge">Мастер-план</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Световой мастер-план г. Суздаль</h2>
+                <p class="catalog-card__desc">Комплексная стратегия вечернего освещения исторического города: иерархия доминант, цветовые температуры и маршруты прогулок.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Суздаль · Владимирская обл.</span>
+                <span>Альбом PDF ↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1FolK6HmqJq9273mxVk2ic0QLFfBXvZ6q/view?usp=drive_web" target="_blank" rel="noopener" class="catalog-card" data-cat="masterplan" data-cursor="Открыть дизайн-код">
+            <div class="catalog-card__media">
+              <img src="assets/projects/album-cherdyn-dc.jpg" alt="Световой дизайн-код — Чердынь, Пермский край" loading="lazy" />
+              <span class="catalog-card__badge">Дизайн-код</span>
+            </div>
+            <div class="catalog-card__body">
+              <div>
+                <h2 class="catalog-card__title">Световой дизайн-код г. Чердынь</h2>
+                <p class="catalog-card__desc">Единый регламент светового оформления исторического центра и объектов культурного наследия Пермского края.</p>
+              </div>
+              <div class="catalog-card__foot">
+                <span>Чердынь · Пермский край</span>
+                <span>Альбом PDF ↗</span>
               </div>
             </div>
           </a>
@@ -351,21 +613,22 @@
             </div>
           </div>
 
-          <form class="u-form" data-inquiry-form>
+          <form class="u-form" data-inquiry-form method="post" action="https://formsubmit.co/info@artrays.ru" enctype="multipart/form-data">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;border:0;padding:0;margin:0;" />
             <div class="u-form__row">
               <div class="u-field">
                 <label for="fName">Имя*</label>
-                <input id="fName" name="name" type="text" placeholder="Иван" required />
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="Иван" required />
               </div>
               <div class="u-field">
                 <label for="fPhone">Номер телефона*</label>
-                <input id="fPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
+                <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required />
               </div>
             </div>
             <div class="u-form__row">
               <div class="u-field">
                 <label for="fEmail">Email</label>
-                <input id="fEmail" name="email" type="email" placeholder="name@company.ru" />
+                <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="name@company.ru" />
               </div>
               <div class="u-field">
                 <label for="fTopic">Тема заявки</label>
@@ -384,10 +647,10 @@
             <label class="file-drop">
               <span class="file-drop__name">Прикрепить файл (ТЗ, проект, чертежи)</span>
               <span style="color:var(--accent-warm);font-weight:500;">Выбрать</span>
-              <input type="file" name="attachment" />
+              <input type="file" name="attachment" accept=".pdf,.doc,.docx,.dwg,.dxf,.xls,.xlsx,.png,.jpg,.jpeg,.zip,.rar" />
             </label>
             <label class="form__agree">
-              <input type="checkbox" required checked />
+              <input type="checkbox" required />
               <span>Я даю согласие на обработку персональных данных в соответствии с <button type="button" data-open-modal="privacy">Политикой конфиденциальности</button></span>
             </label>
             <div>
@@ -417,7 +680,7 @@
         </div>
 
         <div>
-          <h4 class="footer__heading">Виды освещения</h4>
+          <h3 class="footer__heading">Виды освещения</h3>
           <ul class="footer__list">
             <li><a href="projects/mosty-i-avtodorogi.html">Мосты и автодороги</a></li>
             <li><a href="projects/tonneli-asuo.html">Тоннели и АСУО</a></li>
@@ -429,7 +692,7 @@
         </div>
 
         <div>
-          <h4 class="footer__heading">Компания</h4>
+          <h3 class="footer__heading">Компания</h3>
           <ul class="footer__list">
             <li><a href="directions.html">Виды освещения</a></li>
             <li><a href="portfolio.html">Портфолио</a></li>
@@ -440,7 +703,7 @@
         </div>
 
         <div>
-          <h4 class="footer__heading">Контакты и реквизиты</h4>
+          <h3 class="footer__heading">Контакты и реквизиты</h3>
           <div style="font-size:14px;color:var(--text-3);line-height:1.7;">
             <div><a href="tel:+74955325352" style="color:#fff;font-size:18px;font-weight:400;">+7 495 532 53 52</a></div>
             <div><a href="mailto:info@artrays.ru" style="color:var(--accent-warm);">info@artrays.ru</a></div>
@@ -474,6 +737,7 @@
         <h4>2. Цели обработки</h4>
         <p>Обработка персональных данных (имя, телефон, email, текст заявки) осуществляется исключительно для связи с пользователем, подготовки расчётов и коммерческих предложений.</p>
         <h4>3. Защита данных и контакты</h4>
+        <p>Для приёма заявок с сайта используется сторонний сервис форм FormSubmit (formsubmit.co): при отправке формы введённые в ней сведения передаются этому сервису только для доставки сообщения Оператору на info@artrays.ru.</p>
         <p>Оператор не передаёт персональные данные третьим лицам без согласия субъекта, за исключением случаев, предусмотренных законодательством РФ. Вопросы направляйте на <a href="mailto:info@artrays.ru" style="color:var(--accent-warm);">info@artrays.ru</a>.</p>
       </div>
     </div>
@@ -494,8 +758,8 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script src="main.js" defer></script>
 </body>
 </html>

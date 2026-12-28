@@ -10,11 +10,12 @@
   --bg-card: #282828;
   --accent: #ff4e16;
   --accent-warm: #ff763b;
+  --accent-ink: #cc3c0e;
   --text: #ffffff;
   --text-2: #d3d3d3;
   --text-3: #acacac;
   --text-4: #828282;
-  --text-5: #5c5c5c;
+  --text-5: #8a8a8a;
   --line: rgba(255, 255, 255, 0.13);
   --line-strong: rgba(255, 255, 255, 0.28);
   --r-sm: 7px;
@@ -62,6 +63,33 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 
 /* ==========================================================================
+   Ambient Studio Lighting, Film Grain & Scroll Progress
+   ========================================================================== */
+.ambient-light {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    680px circle at var(--mouse-x, 50%) var(--mouse-y, 40%),
+    rgba(255, 78, 22, 0.075) 0%,
+    transparent 65%
+  );
+  transition: opacity 0.6s ease;
+}
+
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
    Scroll Progress Hairline + Studio Cursor Follower
    ========================================================================== */
 .scroll-progress {
@@ -91,7 +119,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   pointer-events: none;
   padding: 9px 16px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-ink);
   color: #fff;
   font-size: 13px;
   font-weight: 500;
@@ -143,6 +171,20 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   background: #0a0a0a;
   border-radius: 50%;
   pointer-events: none;
+}
+
+.loading-logo-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(680px, 86vw);
+  padding-inline: 16px;
+}
+
+#art-rays-preloader-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
 }
 
 .loading-words {
@@ -264,6 +306,12 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .brand-logo img {
   height: 30px;
   width: auto;
+  transition: filter 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.brand-logo:hover img {
+  filter: drop-shadow(0 0 12px rgba(255, 78, 22, 0.55));
+  transform: translateY(-1px);
 }
 
 .nav {
@@ -348,7 +396,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   gap: 10px;
   padding: 12px 24px;
   border-radius: var(--r-sm);
-  background: var(--accent);
+  background: var(--accent-ink);
   color: #fff;
   font-size: 14px;
   font-weight: 500;
@@ -381,7 +429,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 
 .wipe-btn--outline::before {
-  background: var(--accent);
+  background: var(--accent-ink);
 }
 
 .wipe-btn--outline:hover {
@@ -438,12 +486,13 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   transform: translateY(-110%);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.5s var(--ease), opacity 0.3s ease;
+  visibility: hidden;
+  transition: transform 0.5s var(--ease), opacity 0.3s ease, visibility 0s linear 0.5s;
   max-height: calc(100vh - var(--header-h));
   overflow-y: auto;
 }
 
-.top-drawer.is-open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.top-drawer.is-open { transform: translateY(0); opacity: 1; pointer-events: auto; visibility: visible; transition: transform 0.5s var(--ease), opacity 0.3s ease, visibility 0s linear 0s; }
 .top-drawer__inner { padding-block: 44px 56px; }
 
 .drawer-services-grid {
@@ -536,11 +585,12 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   justify-content: space-between;
   gap: 28px;
   transform: translateX(100%);
-  transition: transform 0.42s var(--ease);
+  visibility: hidden;
+  transition: transform 0.42s var(--ease), visibility 0s linear 0.42s;
   overflow-y: auto;
 }
 
-.mobile-drawer.is-open { transform: translateX(0); }
+.mobile-drawer.is-open { transform: translateX(0); visibility: visible; transition: transform 0.42s var(--ease), visibility 0s linear 0s; }
 
 .mobile-drawer__nav { display: flex; flex-direction: column; }
 .mobile-drawer__link {
@@ -554,7 +604,203 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .mobile-drawer__foot { display: flex; flex-direction: column; gap: 14px; font-size: 15px; color: var(--text-3); }
 
 /* ==========================================================================
-   SECTION 1: PINNED SCROLL-MORPH HERO (Exact svet-expert.com pf() signature!)
+   SECTION 1: CLEAN ARCHITECTURAL HERO
+   ========================================================================== */
+.hero-clean {
+  position: relative;
+  min-height: 92svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-clean__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-clean__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  filter: brightness(0.62) contrast(1.06);
+  will-change: transform;
+}
+
+.hero-light-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.hero-clean__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(255, 118, 59, 0.12) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(16, 16, 16, 0.72) 0%, rgba(16, 16, 16, 0.32) 42%, rgba(16, 16, 16, 0.94) 100%);
+}
+
+.hero-clean__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: calc(var(--header-h) + 64px);
+  padding-bottom: clamp(48px, 7vh, 88px);
+}
+
+.hero-clean__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .hero-clean { min-height: 84svh; }
+  .hero-clean__scrim {
+    background: linear-gradient(180deg, rgba(16, 16, 16, 0.78) 0%, rgba(16, 16, 16, 0.52) 38%, rgba(16, 16, 16, 0.96) 100%);
+  }
+  .hero-clean__actions { width: 100%; }
+  .hero-clean__actions .wipe-btn { width: 100%; }
+}
+
+/* ==========================================================================
+   FULL-WIDTH CINEMA BREAK (looping showreel between text sections)
+   ========================================================================== */
+.cinema-break {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(44px, 6vw, 76px);
+  background: #0a0a0a;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.cinema-break__aura {
+  position: absolute;
+  inset: -12% -10%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 38% at 50% 18%, rgba(255, 78, 22, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 58% 36% at 50% 84%, rgba(255, 118, 59, 0.11) 0%, transparent 68%);
+  filter: blur(22px);
+  animation: cinemaAuraPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes cinemaAuraPulse {
+  0% { opacity: 0.65; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.04); }
+}
+
+.cinema-break__viewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: #050505;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, 0.8),
+    0 0 80px rgba(255, 78, 22, 0.08);
+  will-change: transform, clip-path;
+}
+
+.cinema-break__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 82svh;
+  object-fit: contain;
+  background: #050505;
+}
+
+/* Sweeping copper light beams along top & bottom edges */
+.cinema-break__beam {
+  position: absolute;
+  left: -30%;
+  width: 38%;
+  height: 1px;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 45%, #fff 50%, var(--accent-warm) 55%, transparent 100%);
+  opacity: 0.85;
+  animation: cinemaBeamSweep 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.cinema-break__beam--top { top: 0; }
+.cinema-break__beam--bottom {
+  bottom: 0;
+  animation-delay: -3.25s;
+  animation-direction: reverse;
+}
+
+@keyframes cinemaBeamSweep {
+  0% { transform: translateX(0%); opacity: 0; }
+  12% { opacity: 0.9; }
+  88% { opacity: 0.9; }
+  100% { transform: translateX(420%); opacity: 0; }
+}
+
+/* Architectural viewfinder corner ticks (perimeter only, zero text overlap) */
+.cinema-break__corners {
+  position: absolute;
+  inset: clamp(12px, 1.8vw, 24px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cinema-break__corners i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(255, 118, 59, 0.55);
+  border-style: solid;
+}
+
+.cinema-break__corners i:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.cinema-break__corners i:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.cinema-break__corners i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.cinema-break__corners i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+/* Live playback progress hairline along bottom edge */
+.cinema-break__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cinema-break__progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-warm) 100%);
+  box-shadow: 0 0 10px rgba(255, 78, 22, 0.75);
+  transition: width 0.25s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-break__aura,
+  .cinema-break__beam { animation: none; }
+}
+
+/* ==========================================================================
+   SECTION 1 (LEGACY): PINNED SCROLL-MORPH HERO
    ========================================================================== */
 .hero-stage {
   position: relative;
@@ -796,8 +1042,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 
 .fly-pill:hover {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
   color: #fff;
 }
 
@@ -948,6 +1194,22 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   position: relative;
   cursor: pointer;
   will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease);
+}
+
+.plate__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 118, 59, 0.22), transparent 60%);
+  transition: opacity 0.35s ease;
+}
+
+.plate:hover .plate__media::after {
+  opacity: 1;
 }
 
 .plate--offset {
@@ -967,13 +1229,13 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.06);
-  transition: transform 0.8s var(--ease), filter 0.5s ease;
+  transform: scale(1);
+  transition: transform 0.7s var(--ease), filter 0.4s ease;
 }
 
 .plate:hover .plate__media img {
-  transform: scale(1.12);
-  filter: brightness(1.08);
+  transform: scale(1.04);
+  filter: brightness(1.06);
 }
 
 .plate__shine {
@@ -1009,7 +1271,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 .plate__tag {
   font-size: 13px;
-  color: var(--text-4);
+  color: var(--text-3);
   white-space: nowrap;
 }
 
@@ -1467,8 +1729,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .dir-row:hover .dir-row__num { color: var(--accent); }
 .dir-row:hover .dir-row__title { color: #fff; transform: translateX(14px); }
 .dir-row:hover .dir-row__cta {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
   color: #fff;
 }
 
@@ -1515,10 +1777,31 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 
 .dual-card {
+  position: relative;
+  overflow: hidden;
   padding: clamp(28px, 3.5vw, 46px);
   border-radius: var(--r-md);
   background: var(--bg-2);
   border: 1px solid var(--line);
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.dual-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 78, 22, 0.12), transparent 60%);
+  transition: opacity 0.35s ease;
+}
+
+.dual-card:hover {
+  border-color: rgba(255, 78, 22, 0.4);
+}
+
+.dual-card:hover::before {
+  opacity: 1;
 }
 
 .dual-card__head {
@@ -1727,10 +2010,11 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   backdrop-filter: blur(8px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s ease;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0s linear 0.28s;
 }
 
-.modal.is-open { opacity: 1; pointer-events: auto; }
+.modal.is-open { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity 0.28s ease, visibility 0s linear 0s; }
 
 .modal__dialog {
   width: min(820px, 100%);
@@ -1830,7 +2114,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 @media (max-width: 640px) {
   :root { --header-h: 66px; }
-  .header__phone { display: none; }
+  .header__phone,
+  .header__right .wipe-btn { display: none; }
   .brand-logo img { height: 24px; }
   .hero-arrival__foot { flex-direction: column; align-items: flex-start; }
   .scroll-cue { display: none; }
@@ -1847,6 +2132,18 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   .loading-screen { display: none !important; }
   .scroll-cue__line::after { animation: none; }
   .manifesto-line { color: #ffffff !important; }
+}
+
+/* No-JS fallback: уведомление, когда интерактив отключён */
+.noscript-note {
+  display: block;
+  margin: 0;
+  padding: 18px var(--pad);
+  background: var(--bg-3);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 15px;
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -1984,8 +2281,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 
 .filter-pill.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
   color: #fff;
 }
 
@@ -2208,12 +2505,41 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 
 .home-teaser-list li {
+  position: relative;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px 0;
+  padding: 20px 0 20px 16px;
   border-top: 1px solid var(--line);
+  transition: padding-left 0.35s var(--ease), border-color 0.35s ease;
+}
+
+.home-teaser-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(255, 78, 22, 0.65);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.35s var(--ease);
+}
+
+.home-teaser-list li:hover {
+  padding-left: 24px;
+  border-top-color: rgba(255, 78, 22, 0.45);
+}
+
+.home-teaser-list li:hover::before {
+  transform: scaleY(1);
+}
+
+.home-teaser-list li:hover .home-teaser-list__t {
+  color: var(--accent-warm);
 }
 
 .home-teaser-list li:last-child {
@@ -2235,7 +2561,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 .home-teaser-list__s {
   font-size: 14px;
-  color: var(--text-4);
+  color: var(--text-3);
   text-align: right;
 }
 
