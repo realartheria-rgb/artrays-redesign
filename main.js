@@ -548,11 +548,7 @@
     let lastAngle = -0.35;
     let strokeCount = 0;
     let resetShown = false;
-    let needsComposite = false;
     let rafId = null;
-
-    // Transient wet-paint specular glints that dry/fade cleanly (never muddy the painting!)
-    const wetSheens = [];
 
     const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 
@@ -575,58 +571,20 @@
       return true;
     };
 
-    const compositeOil = (now) => {
+    const compositeOil = () => {
       rafId = null;
       if (!cw || !ch || !oilReady) return;
 
-      // Clean 100% crisp reveal of the impasto oil painting through bristle mask
+      // Pure, clean impasto oil reveal through palette-knife / broad-brush mask (no scratchy trails)
       octx.globalCompositeOperation = 'source-over';
       octx.clearRect(0, 0, cw, ch);
       octx.drawImage(maskCanvas, 0, 0);
       octx.globalCompositeOperation = 'source-in';
       drawOilCover(octx, cw, ch);
-
-      // Draw fleeting wet-oil bristle glints that dry away over 550ms
-      const tNow = now || performance.now();
-      let hasActiveSheen = false;
-      if (wetSheens.length > 0) {
-        octx.globalCompositeOperation = 'lighter';
-        for (let i = wetSheens.length - 1; i >= 0; i--) {
-          const sh = wetSheens[i];
-          const age = tNow - sh.t;
-          if (age >= 550) {
-            wetSheens.splice(i, 1);
-            continue;
-          }
-          hasActiveSheen = true;
-          const fade = (1 - age / 550) * (1 - age / 550);
-          octx.save();
-          octx.translate(sh.x, sh.y);
-          octx.rotate(sh.angle);
-          octx.strokeStyle = `rgba(255, 205, 130, ${(0.24 * fade).toFixed(3)})`;
-          octx.lineWidth = 2.0;
-          octx.lineCap = 'round';
-          for (let b = -1; b <= 1; b++) {
-            const oy = b * sh.thick * 0.24;
-            octx.beginPath();
-            octx.moveTo(-sh.len * 0.36, oy);
-            octx.quadraticCurveTo(0, oy - 2, sh.len * 0.36, oy);
-            octx.stroke();
-          }
-          octx.restore();
-        }
-      }
-
       octx.globalCompositeOperation = 'source-over';
-      needsComposite = false;
-
-      if (hasActiveSheen) {
-        rafId = window.requestAnimationFrame(compositeOil);
-      }
     };
 
     const scheduleComposite = () => {
-      needsComposite = true;
       if (rafId === null) {
         rafId = window.requestAnimationFrame(compositeOil);
       }
@@ -654,49 +612,44 @@
       }
     };
 
-    // Stamp an expressive palette-knife & hog-bristle stroke onto the reveal mask
+    // Stamp a broad, sculptural palette-knife paint dab onto the reveal mask
     const stampBrushMask = (x, y, angle, speed) => {
-      const len = clamp(58 + speed * 1.15 + Math.random() * 32, 54, 128);
-      const thick = clamp(30 + Math.random() * 22 - speed * 0.04, 26, 54);
-      const jitterAngle = angle + (Math.random() - 0.5) * 0.24;
+      const len = clamp(56 + speed * 1.1 + Math.random() * 28, 52, 124);
+      const thick = clamp(32 + Math.random() * 22 - speed * 0.04, 28, 56);
+      const jitterAngle = angle + (Math.random() - 0.5) * 0.22;
 
       mctx.save();
       mctx.translate(x, y);
       mctx.rotate(jitterAngle);
 
-      // Broad angular palette-knife paint slab core (matching impasto oil reference)
-      mctx.fillStyle = 'rgba(255,255,255,0.95)';
+      // Chunky organic palette-knife slab with soft painterly edge variation
+      mctx.fillStyle = 'rgba(255,255,255,0.96)';
       mctx.beginPath();
-      const hw = len * 0.45;
-      const hh = thick * 0.4;
-      mctx.moveTo(-hw, -hh * (0.75 + Math.random() * 0.4));
-      mctx.lineTo(hw * (0.85 + Math.random() * 0.2), -hh * (0.8 + Math.random() * 0.35));
-      mctx.lineTo(hw, hh * (0.75 + Math.random() * 0.4));
-      mctx.lineTo(-hw * (0.85 + Math.random() * 0.2), hh * (0.8 + Math.random() * 0.35));
+      const hw = len * 0.46;
+      const hh = thick * 0.44;
+      mctx.moveTo(-hw, -hh * (0.72 + Math.random() * 0.42));
+      mctx.quadraticCurveTo(0, -hh * (0.95 + Math.random() * 0.28), hw, -hh * (0.72 + Math.random() * 0.42));
+      mctx.quadraticCurveTo(hw * 1.08, 0, hw * (0.92 + Math.random() * 0.14), hh * (0.75 + Math.random() * 0.38));
+      mctx.quadraticCurveTo(0, hh * (0.95 + Math.random() * 0.28), -hw, hh * (0.72 + Math.random() * 0.42));
+      mctx.quadraticCurveTo(-hw * 1.08, 0, -hw, -hh * (0.72 + Math.random() * 0.42));
       mctx.closePath();
       mctx.fill();
 
-      // 12 coarse hog-bristle filaments trailing organically beyond the knife slab
-      const bristles = 12;
-      for (let i = 0; i < bristles; i++) {
-        const f = i / (bristles - 1) - 0.5;
-        const oy = f * thick * 1.02;
-        const x0 = -len * (0.48 + Math.random() * 0.22);
-        const x1 = len * (0.48 + Math.random() * 0.22);
-        mctx.strokeStyle = `rgba(255,255,255,${(0.68 + Math.random() * 0.32).toFixed(2)})`;
-        mctx.lineWidth = 2.4 + Math.random() * 3.6;
-        mctx.lineCap = 'butt';
-        mctx.beginPath();
-        mctx.moveTo(x0, oy + (Math.random() - 0.5) * 2.2);
-        mctx.quadraticCurveTo(0, oy + (Math.random() - 0.5) * 4.2, x1, oy + (Math.random() - 0.5) * 2.2);
-        mctx.stroke();
-      }
+      // Secondary overlapping soft dab for organic painted edge (no thin scratch lines!)
+      mctx.fillStyle = 'rgba(255,255,255,0.72)';
+      mctx.beginPath();
+      mctx.ellipse(
+        (Math.random() - 0.5) * 14,
+        (Math.random() - 0.5) * 10,
+        hw * (0.7 + Math.random() * 0.35),
+        hh * (0.65 + Math.random() * 0.35),
+        (Math.random() - 0.5) * 0.28,
+        0,
+        Math.PI * 2
+      );
+      mctx.fill();
 
       mctx.restore();
-
-      // Queue transient wet-paint highlight shimmer (capped at 18 active)
-      wetSheens.push({ x, y, angle: jitterAngle, len, thick, t: performance.now() });
-      if (wetSheens.length > 18) wetSheens.shift();
 
       strokeCount += 1;
       if (!resetShown && strokeCount >= 8 && heroOilReset) {
@@ -754,7 +707,6 @@
         e.stopPropagation();
         mctx.clearRect(0, 0, cw, ch);
         octx.clearRect(0, 0, cw, ch);
-        wetSheens.length = 0;
         strokeCount = 0;
         resetShown = false;
         lastPx = null;
