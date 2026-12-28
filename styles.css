@@ -735,11 +735,13 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   font-size: 11px;
   letter-spacing: 0.14em;
   margin-bottom: 6px;
-  opacity: 0.85;
+  color: #ffffff;
+  opacity: 0.92;
 }
 
 .hero-clean__text .hero-arrival__eyebrow::before {
   width: 22px;
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .hero-clean__text .hero-arrival__title {
